@@ -337,10 +337,11 @@ function domainOf(url: string): string {
   return u.replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[/?#]/)[0];
 }
 
-/** "123 Main St, Waxhaw, NC 28173, USA" -> "Waxhaw" */
-function townOf(address?: string): string | undefined {
+/** "123 Main St, Waxhaw, NC 28173, USA" or "123 Main St, Waxhaw, NC 28173" -> "Waxhaw" */
+export function townOf(address?: string): string | undefined {
   const parts = (address ?? "").split(",").map((x) => x.trim());
-  return parts.length >= 3 ? parts[parts.length - 3] : undefined;
+  const stateAt = parts.findIndex((x) => /^[A-Z]{2}( \d{5}(-\d{4})?)?$/.test(x));
+  return stateAt > 0 ? parts[stateAt - 1] : undefined;
 }
 
 // ---------- Competitors fallback (Claude with web search) ----------
