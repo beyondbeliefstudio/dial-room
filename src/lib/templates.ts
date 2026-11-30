@@ -6,7 +6,7 @@
 //   [Label] text       a paragraph starting with [Label] is a branch on call scripts
 //   Blank lines separate paragraphs.
 import type { Doc } from "../../convex/_generated/dataModel";
-import { addDays, dayWord, nextBusinessDays, sinceWords, startOfDay } from "./dates";
+import { addDays, dayWord, nextBusinessDays, sinceWords, startOfDay, weekday } from "./dates";
 
 type P = Doc<"prospects">;
 
@@ -40,6 +40,8 @@ export const PLACEHOLDERS: { name: string; means: string }[] = [
   { name: "since", means: "\"the other day\", \"last week\" or \"a little while back\"" },
   { name: "day1", means: "Next business day (\"tomorrow\" or \"Monday\")" },
   { name: "day2", means: "The business day after that" },
+  { name: "day1Name", means: "Next business day by name (\"Tuesday\"), for messages they might read later" },
+  { name: "day2Name", means: "The business day after that, by name (\"Wednesday\")" },
   { name: "day1Ask", means: "\"tomorrow afternoon\" or \"Monday afternoon\"" },
   { name: "window", means: "\"tomorrow or later this week\", or \"Monday or later in the week\" from a Friday" },
   { name: "issues", means: "Three things hurting their site, from the research (\"a 34 out of 100 speed score on phones, no meta description, ...\")" },
@@ -65,6 +67,8 @@ export const FLAGS: { name: string; means: string }[] = [
   { name: "contacted", means: "You've already emailed or messaged them" },
   { name: "union", means: "They're in Union County" },
   { name: "concept", means: "You've built a homepage concept for them" },
+  { name: "issues", means: "Research found things hurting their site" },
+  { name: "plainsite", means: "They have a website but research hasn't found issues yet" },
 ];
 
 const TRADE: Record<string, [string, string]> = {
@@ -220,6 +224,8 @@ export function buildVars(p: P, now = new Date(), extra: Vars = {}): { vars: Var
     since: sinceWords(p.dateSent, now),
     day1,
     day2,
+    day1Name: weekday(d1),
+    day2Name: weekday(d2),
     day1Ask: day1 === "tomorrow" ? "tomorrow afternoon" : `${day1} afternoon`,
     window: day1 === "tomorrow" ? "tomorrow or later this week" : d1.getDay() > now.getDay() ? `${day1} or later this week` : `${day1} or later in the week`,
     angle: angleWords(p.whatToMention),
@@ -252,6 +258,7 @@ export function buildVars(p: P, now = new Date(), extra: Vars = {}): { vars: Var
     concept: !!p.conceptBuilt,
     noconcept: !p.conceptBuilt,
     issues: !!issueWords(p),
+    plainsite: site && !issueWords(p),
   };
   return { vars, flags };
 }

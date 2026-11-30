@@ -39,7 +39,7 @@ describe("ABAB cadence", () => {
     expect(steps).toEqual([
       "Mon Nov 23 First email",
       "Tue Nov 24 Call 1 of 3",
-      "Wed Nov 25 Email follow-up 1 · Value add",
+      "Wed Nov 25 Email follow-up 1 · The competition",
       "Mon Nov 30 Call 2 of 3", // Thanksgiving and the Friday after are skipped
       "Tue Dec 01 Email follow-up 2 · Direct request",
       "Wed Dec 02 Call 3 of 3",
@@ -99,7 +99,7 @@ describe("ABAB cadence", () => {
     expect(day.calls.map((c) => c.p.business)).toEqual(["Callback", "Emailed Mon"]);
     expect(day.freshCalls.map((c) => c.p.business)).toEqual(["Phone only"]);
     const followUps = day.writes.filter((w) => !w.isNew);
-    expect(followUps.map((w) => [w.p.business, stepLabel(w.c.next!)])).toEqual([["Called Mon", "Email follow-up 1 · Value add"]]);
+    expect(followUps.map((w) => [w.p.business, stepLabel(w.c.next!)])).toEqual([["Called Mon", "Email follow-up 1 · The competition"]]);
     expect(day.writes.filter((w) => w.isNew)).toHaveLength(CADENCE.newPerDay);
 
     // Starting some today shrinks what's left

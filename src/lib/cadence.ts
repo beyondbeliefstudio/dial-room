@@ -74,7 +74,7 @@ type Ev = { at: number; kind: "Email" | "Facebook" | "Other" | "Call" };
 function stepLabel(s: Step): string {
   if (s.kind === "call") return s.callback ? "Callback" : `Call ${s.number} of ${CADENCE.callsPerRound}`;
   if (s.kind === "facebook") return s.step === 0 ? "First Facebook message" : "Facebook follow-up";
-  return ["First email", "Email follow-up 1 · Value add", "Email follow-up 2 · Direct request", "Email follow-up 3 · Close the loop"][s.step];
+  return ["First email", "Email follow-up 1 · The competition", "Email follow-up 2 · Direct request", "Email follow-up 3 · Close the loop"][s.step];
 }
 export { stepLabel };
 

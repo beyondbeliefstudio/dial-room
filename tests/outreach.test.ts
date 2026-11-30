@@ -30,10 +30,11 @@ describe("message text", () => {
     const noSite = facebookMessage(list[1], now);
     expect(noSite).toMatch(/^Hey man, good morning! I'm Chris, a web designer over in Monroe\./);
     expect(noSite).toContain("I noticed you don't have a website yet");
-    expect(noSite).toContain("let me show you a new homepage: what that could look like for you guys");
-    expect(facebookMessage(list[2], now)).toContain("let me show you a homepage redesign:");
+    expect(noSite).toContain("when people compare you against the other HVAC companies around you, those calls are going to them");
+    expect(facebookMessage(list[2], now)).toContain("Quick reason I'm reaching out: when people compare three or four roofers online");
+    expect(facebookMessage(list[2], now)).toMatch(/Can I grab 15 minutes \w+day or \w+day morning/);
     expect(facebookMessage(list[4], now)).toContain("here in Monroe");
-    expect(facebookFollowUp(list[2])).toContain("show you a homepage redesign for you guys");
+    expect(facebookFollowUp(list[2], undefined, now)).toMatch(/Does \w+day or \w+day morning work for 15 minutes\?$/);
     for (const x of list) expect(facebookMessage(x, now)).not.toMatch(/[—–]|https?:/);
   });
 
@@ -45,15 +46,16 @@ describe("message text", () => {
     expect(d.subject).toBe("Harvey // Chris | Intro");
     expect(emailDraft(p({ business: "No Name Co" }), undefined, now).subject).toBe("No Name Co | Standing out online");
     expect(d.body).toMatch(/^Good morning Harvey,/);
-    expect(d.body).toContain("Beyond Belief Web Design here in Monroe, where I work with local businesses a lot like yours");
-    expect(d.body).toContain("I'm looking to set time to briefly introduce myself, show you what a homepage redesign could look like for Harvey's Plumbing, and see where I may be able to help you stand out against your competitors and bring in more business. What does your availability look like next week?");
-    expect(d.body).toContain("What does your availability look like next week?");
+    expect(d.body).toContain("I'm Chris, a web designer right here in Monroe.");
+    expect(d.body).toContain("Quick reason I'm reaching out: when people compare three or four plumbing companies online, they almost always call the one that looks the most trustworthy. That's what I build.");
+    expect(d.body).toMatch(/Can I grab 15 minutes \w+day or \w+day morning to show you what a homepage redesign could look like for Harvey's Plumbing\?/);
+    expect(d.body).not.toMatch(/\bwe\b|\bwe're\b|\bour\b|studio|agency/i);
     expect(d.body).toContain("P.S.");
     expect(d.body).not.toContain("I also sent you");
 
     const b = emailDraft(noSite, undefined, now);
     expect(b.body).toMatch(/^Good morning,/);
-    expect(b.body).toContain("with no money down");
+    expect(b.body).toContain("I noticed Bob's Roofing doesn't have a website yet, so when people compare you against the other roofers around you, those calls are going to them.");
     expect(b.body).toContain("show you what a homepage could look like for Bob's Roofing");
 
     for (const e of [d, b]) {
@@ -66,9 +68,9 @@ describe("message text", () => {
   test("email follow-ups: value add by site, direct request, close the loop", () => {
     const a = p({ ownerName: "Harvey", sheetStatus: "Emailed" });
     const b = p({ website: "", builtWith: "No website", sheetStatus: "Email F1 sent" });
-    expect(emailFollowUp(a, 1, undefined, now)).toContain("- More calls from the homepage:");
-    expect(emailFollowUp(b, 1, undefined, now)).toContain("- Calls from a phone:");
-    expect(emailFollowUp(b, 1, undefined, now)).not.toContain("More calls from the homepage");
+    expect(emailFollowUp(a, 1, undefined, now)).toContain("you're up against the other plumbing companies around you. Whoever looks the most established usually gets the call.");
+    expect(emailFollowUp(a, 1, undefined, now)).toContain("It's just me");
+    expect(emailFollowUp(b, 1, undefined, now)).toMatch(/Does \w+day or \w+day morning work for 15 minutes\? I'll show you what a homepage could look like for /);
     expect(emailFollowUp(a, 2, undefined, now)).toBe("Hi Harvey,\n\nPlease let me know your thoughts on this when you have a moment.\n\nThanks,\nChris Nervegna\nBeyond Belief Web Design\n(980) 290-7034\n5107 Whisper Ridge Lane, Monroe, NC 28110");
     expect(emailFollowUp(a, 3, undefined, now)).toContain("or would January be better?");
     for (const step of [1, 2, 3] as const) expect(emailFollowUp(b, step, undefined, now)).not.toMatch(/[—–]/);

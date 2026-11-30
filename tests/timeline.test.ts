@@ -59,7 +59,7 @@ describe("history timeline", () => {
       "First email",
     ]);
     expect(t.past.find((i) => i.title === "First email")!.detail).toBe("email 1A");
-    expect(t.past.find((i) => i.title === "Email follow-up 1")!.detail).toBe("Value add");
+    expect(t.past.find((i) => i.title === "Email follow-up 1")!.detail).toBe("The competition");
     // A callback time beats the cadence
     expect(t.upcoming.map((i) => [i.title, !!i.overdue])).toEqual([
       ["Callback", false],

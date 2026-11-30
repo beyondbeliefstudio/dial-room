@@ -274,14 +274,16 @@ Perfect, that helps a lot. I'll work that in and talk to you {when}.
     category: "facebook",
     order: 1,
     title: "First message",
-    note: "Use \"Hey!\" instead of \"Hey man\" if a woman runs the page. If you spot one specific thing on their site, swap it into the middle line. No links in the first message.",
+    note: "Same pitch as the cold call: who, why, what, then two specific mornings. Use \"Hey!\" instead of \"Hey man\" if a woman runs the page. No links in the first message.",
     body: `{if:!contacted} Hey man, {greeting}! I'm Chris, a web designer {where}. Not an overseas agency or one of those AI website things, just a local guy.
-{if:contacted} Hey man, I sent you a note by {channel} {since} but figured it might have gotten buried.
+{if:contacted} Hey man, I sent you {sentNote} {since} but figured it might have gotten buried.
 
-{if:site} I design custom websites that make local businesses like {business} look like the most trusted name in their area, and I handle everything after launch so you never have to touch it. I took a look at your site and had a few ideas for a homepage redesign.
-{if:!site} I design custom websites that make local businesses like {business} look like the most trusted name in their area, and I handle everything after launch so you never have to touch it. I noticed you don't have a website yet, and that's probably sending some calls to competitors who look more established online.
+Quick reason I'm reaching out: when people compare three or four {trade} online, they almost always call the one that looks the most trustworthy. That's what I build.
 
-Why don't we hop on a quick call {window}, and let me show you {newHomepage}: what that could look like for you guys, and how it could bring in more business and help you stand out against your competitors? No strings attached.`,
+{if:site} I pulled up your site next to {rivals}, and I've got a few ideas to make {businessShort} the obvious pick.
+{if:!site} I noticed you don't have a website yet, so when people compare you against {rivals}, those calls are going to them.
+
+Can I grab 15 minutes {day1Name} or {day2Name} morning to show you what that could look like? Happy to swing by with my laptop too if that's easier.`,
   },
   {
     key: "facebook.followup",
@@ -289,32 +291,34 @@ Why don't we hop on a quick call {window}, and let me show you {newHomepage}: wh
     order: 2,
     title: "Follow-up",
     note: "For prospects with no email. Goes out the day after your call attempt, in the same Messenger conversation.",
-    body: "Hey, just bumping this in case it got buried. Still happy to hop on a quick call and show you {newHomepage} for you guys. Got 15 minutes {window}? No pressure either way.",
+    body: "Hey, just bumping this in case it got buried. I'd still love to show you what I'd do for {businessShort}. Does {day1Name} or {day2Name} morning work for 15 minutes?",
   },
 
-  // ---------- Email: Connor Murray's cold email sequence ----------
-  // His Framework 1 first email, then Follow-up 1 (Option B), 2 and 3 in the same thread. Keep his wording;
-  // only the details are ours.
+  // ---------- Email ----------
+  // First email and Follow-up 1 use the cold call pitch (who, why, what, two mornings). Follow-ups 2 and 3
+  // are still Connor Murray's short ones, in the same thread.
   {
     key: "email.first",
     category: "email",
     order: 1,
     title: "First email",
     subject: "{if:name} {name} // Chris | Intro\n{if:!name} {business} | Standing out online",
-    note: "Connor's Framework 1 (Direct Introduction & Value Proposition). Subject uses his name // name pattern when you know the owner, otherwise company | priority. Also the next touch for anyone you've only messaged on Facebook. Tomorrow they're on your call list.",
+    note: "Same pitch as the cold call, in writing: who, why, what, then two specific mornings. Always \"I\", never \"we\": they're working with you, not an agency. The research fills in their issues and competitors. Also the next touch for anyone you've only messaged on Facebook. Tomorrow they're on your call list.",
     body: `{if:name} Good morning {name},
 {if:!name} Good morning,
 
-I'm reaching out from Beyond Belief Web Design {monroeShort}, where I work with local businesses a lot like yours, across the Charlotte area and beyond.
+{if:!contacted} I'm Chris, a web designer {monroe}.
+{if:contacted} I'm Chris, a web designer {monroe}. I also sent you {sentNote} {since}, in case that got buried.
 
-{if:contacted} I also reached out by {channel} {since}, in case that got buried.
+Quick reason I'm reaching out: when people compare three or four {trade} online, they almost always call the one that looks the most trustworthy. That's what I build.
 
-{if:site} We're a custom web design studio that helps local businesses get a website designed from scratch around their brand, hand off every edit and update, and make calling or requesting a quote easy from a phone, to look like the most trusted name in their area and bring in more calls.
-{if:!site} We're a custom web design studio that helps local businesses get a website designed around their brand with no money down, hand off every edit and update, and make calling or requesting a quote easy from a phone, to look like the most trusted name in their area and bring in more calls.
+{if:issues} I pulled up {businessShort} next to {rivals}, and a few things are holding your site back, like {issues}.
+{if:plainsite} I pulled up {businessShort} next to {rivals}, and I've got a few ideas to make you the obvious pick.
+{if:!site} I noticed {businessShort} doesn't have a website yet, so when people compare you against {rivals}, those calls are going to them.
 
-I'm looking to set time to briefly introduce myself, show you {homepage}, and see where I may be able to help you stand out against your competitors and bring in more business. What does your availability look like next week?
+Can I grab 15 minutes {day1Name} or {day2Name} morning to show you {homepage}? Happy to come by in person too, since I'm local.
 
-Thanks in advance,
+Thanks,
 {sig}
 
 P.S. If this isn't a fit, just reply and let me know and I won't reach out again.`,
@@ -323,23 +327,16 @@ P.S. If this isn't a fit, just reply and let me know and I won't reach out again
     key: "email.f1",
     category: "email",
     order: 2,
-    title: "Follow-up 1 · Value add",
-    note: "Connor's Follow-up 1, Option B (use cases). The day after your first call attempt, in the same thread. Exactly three use cases, no fake proof.",
+    title: "Follow-up 1 · The competition",
+    note: "The day after your first call attempt, in the same thread. Names their competitors and asks for two specific mornings again.",
     body: `{if:name} Hi {name},
 {if:!name} Hi,
 
-To give you a better idea, Beyond Belief works with local businesses like yours to look like the most trusted name in their area and bring in more calls from the people already looking for them.
+Quick follow-up. When someone in {town} searches for a {tradeOne}, you're up against {rivals}. Whoever looks the most established usually gets the call.
 
-What makes my approach different is that every site is designed from scratch around your brand, never a template or page builder, and I handle every edit and update so you never have to touch it.
+Looking like that one is exactly what I build. It's just me, so you'd be working directly with the person designing your site, and I handle every edit and update after launch so you never have to touch it.
 
-I focus on three core use cases:
-
-- Standing out: a custom design built around your brand, so you look like the most trusted {tradeOne} in {area}, even next to bigger competitors
-{if:site} - More calls from the homepage: a layout that makes calling or requesting a quote the obvious next step, especially on a phone
-{if:!site} - Calls from a phone: one tap to call or request a quote, with your services, service area, and hours right up front
-- Hands-off upkeep: I handle hosting, edits, and updates, and you can change anything anytime by just sending me a message
-
-Let me know if any of these are a focus for you, and I'll send over an invite.
+Does {day1Name} or {day2Name} morning work for 15 minutes? I'll show you {homepage}.
 
 Thanks,
 {sig}`,

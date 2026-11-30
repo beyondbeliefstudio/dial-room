@@ -18,7 +18,7 @@ export const EMAIL_STEP_STATUS: Record<EmailStep, string> = {
 };
 
 export const EMAIL_STEP_LABEL: Record<EmailStep, string> = {
-  1: "Follow-up 1 · Value add",
+  1: "Follow-up 1 · The competition",
   2: "Follow-up 2 · Direct request",
   3: "Follow-up 3 · Close the loop",
 };
