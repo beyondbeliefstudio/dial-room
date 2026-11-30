@@ -10,6 +10,8 @@ import { fmtDateTime, fmtTime, isTomorrow, startOfDay, ymd } from "../lib/dates"
 import { pendingFacebookLinks } from "../lib/facebookLinks";
 import { ProspectDrawer } from "./ProspectsPage";
 import { useLibrary } from "../library";
+import Sparkline from "../components/Sparkline";
+import { byDay } from "../lib/stats";
 
 type P = Doc<"prospects">;
 
@@ -86,6 +88,17 @@ export default function TodayPage({
   const hello = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
   const isWeekend = now.getDay() === 0 || now.getDay() === 6;
   const callList = [...day.calls, ...day.freshCalls];
+  // Dials per weekday for the last two weeks, for the sparkline
+  const dialTrend = (() => {
+    const m = byDay(calls ?? []);
+    const out: number[] = [];
+    for (let i = 20; i >= 0; i--) {
+      const d = new Date(now.getTime() - i * 86400000);
+      if (d.getDay() === 0 || d.getDay() === 6) continue;
+      out.push(m.get(ymd(d))?.dials ?? 0);
+    }
+    return out.slice(-14);
+  })();
   const followUps = day.writes.filter((w) => !w.isNew);
   const fresh = day.writes.filter((w) => w.isNew);
 
@@ -93,17 +106,17 @@ export default function TodayPage({
     <div className="page today-page">
       <div className="page-head">
         <div>
-          <p className="eyebrow">{now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}</p>
           <h1>{hello}, Chris</h1>
+          <p className="muted">{now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })} · here's your outreach for today.</p>
           {isWeekend && <p className="muted">It's the weekend. Everything below will still be here Monday.</p>}
         </div>
       </div>
 
-      <div className="today-tiles">
+      <div className="kpis">
         <Tile label="To call" value={callList.length} sub={day.freshCalls.length ? `${day.calls.length} due, ${day.freshCalls.length} fresh` : "due today"} />
         <Tile label="Follow-ups" value={followUps.length} sub="emails and messages due" />
-        <Tile label="New today" value={day.newStartedToday} sub={`of ${CADENCE.newPerDay} started`} done={day.newLeft === 0} />
-        <Tile label="Dials" value={todayDials} sub={`of ${goal} today`} done={todayDials >= goal} />
+        <Tile label="New today" value={day.newStartedToday} sub={`of ${CADENCE.newPerDay} started`} done={day.newLeft === 0} meter={day.newStartedToday / CADENCE.newPerDay} />
+        <Tile label="Dials" value={todayDials} sub={`of ${goal} today`} done={todayDials >= goal} meter={todayDials / goal} trend={dialTrend} />
       </div>
 
       {pendingLinks.length > 0 && <RestoreLinks pending={pendingLinks} />}
@@ -200,12 +213,20 @@ export default function TodayPage({
   );
 }
 
-function Tile({ label, value, sub, done }: { label: string; value: number; sub: string; done?: boolean }) {
+function Tile({ label, value, sub, done, meter, trend }: { label: string; value: number; sub: string; done?: boolean; meter?: number; trend?: number[] }) {
   return (
-    <div className={`panel tile ${done ? "is-done" : ""}`}>
-      <span className="muted small">{label}</span>
-      <strong>{value}</strong>
-      <span className="muted small">{sub}</span>
+    <div className={`kpi ${done ? "is-done" : ""}`}>
+      <span className="kpi-label">{label}</span>
+      <div className="kpi-main">
+        <strong>{value}</strong>
+        {trend && trend.some((v) => v > 0) && <Sparkline values={trend} />}
+      </div>
+      <span className={`kpi-sub ${done ? "is-good" : ""}`}>{done ? `Done · ${sub}` : sub}</span>
+      {meter !== undefined && (
+        <div className={`meter ${done ? "is-done" : ""}`} aria-hidden>
+          <span style={{ width: `${Math.min(100, Math.round(meter * 100))}%` }} />
+        </div>
+      )}
     </div>
   );
 }

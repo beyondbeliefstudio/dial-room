@@ -25,6 +25,7 @@ import { googleVoiceUrl } from "../lib/links";
 import { History, NoteBox, PhoneBlock, ProspectFacts, ProspectLinks, ResearchPanel } from "../components/ProspectInfo";
 import { freeNotes } from "../lib/timeline";
 import * as recorder from "../lib/recorder";
+import Icon from "../components/Icon";
 import { OUTCOME_LABEL, STATUS_LABEL } from "../lib/labels";
 
 type Outcome = Doc<"calls">["outcome"];
@@ -306,49 +307,60 @@ export default function CallPage({
   return (
     <div className={`call-page${callList && listLeft > 0 && !pinned ? " in-list" : ""}`}>
       <Confetti burst={burst} />
-      {callList && (
-        <div className="list-bar">
-          {listLeft > 0 ? (
-            <span>
-              <strong>Today's call list</strong> · {callList.done.length + 1} of {callList.ids.length}
-            </span>
-          ) : (
-            <span>
-              <strong>Call list done.</strong> {callList.ids.length} called or skipped. Nice work. The regular queue is below.
-            </span>
-          )}
-          <button className="btn btn-ghost btn-small" onClick={onExitList}>
-            {listLeft > 0 ? "Exit list" : "Close"}
-          </button>
+      <header className="topbar call-topbar">
+        <div className="crumbs">
+          <span>Dial Room</span>
+          <span className="sep">/</span>
+          <Icon name="call" size={15} />
+          <strong>{pinned ? "Prospect" : callList && listLeft > 0 && !pinned ? "Today's call list" : "Call queue"}</strong>
         </div>
-      )}
-      <div className="queue-bar">
-        <div className="queue-filters">
-          <select value={filters.county} onChange={(e) => setFilters({ ...filters, county: e.target.value })} aria-label="County">
-            <option value="">All counties</option>
-            {facets?.counties.map((c) => (
-              <option key={c.name} value={c.name}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-          <select value={filters.industry} onChange={(e) => setFilters({ ...filters, industry: e.target.value })} aria-label="Industry">
-            <option value="">All industries</option>
-            {facets?.industries.map((c) => (
-              <option key={c.name} value={c.name}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-          <label className="toggle">
-            <input type="checkbox" checked={filters.conceptOnly} onChange={(e) => setFilters({ ...filters, conceptOnly: e.target.checked })} />
-            <span>Homepage built only</span>
-          </label>
-          <label className="toggle">
-            <input type="checkbox" checked={filters.includeLower} onChange={(e) => setFilters({ ...filters, includeLower: e.target.checked })} />
-            <span>Include Lower fits</span>
-          </label>
-        </div>
+        {callList && !pinned && (
+          <div className="list-pill">
+            {listLeft > 0 ? (
+              <>
+                <span>
+                  {callList.done.length + 1} of {callList.ids.length}
+                </span>
+                <div className="meter" aria-hidden>
+                  <span style={{ width: `${Math.round((callList.done.length / Math.max(1, callList.ids.length)) * 100)}%` }} />
+                </div>
+              </>
+            ) : (
+              <span className="muted">Call list done. {callList.ids.length} called or skipped. Nice work.</span>
+            )}
+            <button className="btn btn-small" onClick={onExitList}>
+              {listLeft > 0 ? "Exit list" : "Close"}
+            </button>
+          </div>
+        )}
+        {!(callList && listLeft > 0 && !pinned) && (
+          <div className="queue-filters">
+            <select value={filters.county} onChange={(e) => setFilters({ ...filters, county: e.target.value })} aria-label="County">
+              <option value="">All counties</option>
+              {facets?.counties.map((c) => (
+                <option key={c.name} value={c.name}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+            <select value={filters.industry} onChange={(e) => setFilters({ ...filters, industry: e.target.value })} aria-label="Industry">
+              <option value="">All industries</option>
+              {facets?.industries.map((c) => (
+                <option key={c.name} value={c.name}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+            <label className="toggle">
+              <input type="checkbox" checked={filters.conceptOnly} onChange={(e) => setFilters({ ...filters, conceptOnly: e.target.checked })} />
+              <span>Homepage built only</span>
+            </label>
+            <label className="toggle">
+              <input type="checkbox" checked={filters.includeLower} onChange={(e) => setFilters({ ...filters, includeLower: e.target.checked })} />
+              <span>Include Lower fits</span>
+            </label>
+          </div>
+        )}
         <div className="queue-count">
           {pinned ? (
             <button className="btn btn-ghost btn-small" onClick={clearPinned}>
@@ -365,43 +377,50 @@ export default function CallPage({
             </>
           )}
         </div>
-      </div>
+      </header>
 
       {loading ? (
         <div className="empty">Loading the queue…</div>
       ) : !current ? (
         <EmptyQueue total={facets?.total ?? 0} filters={filters} onLower={() => setFilters({ ...filters, includeLower: true })} />
       ) : (
-        <div className="call-grid">
-          <ProspectCard p={current} history={history} />
-          <section className="panel script-panel">
-            <div className="script-area">
+        <>
+          <ProspectHero p={current} />
+          <div className="call-body">
+            <aside className="call-side" aria-label="Prospect details">
+              <ProspectSide p={current} history={history} />
+            </aside>
+            <section className="call-center" aria-label="Script">
               {obj ? (
                 <Rebuttal obj={obj} p={current} onClose={() => setOpenObj(null)} />
               ) : (
-                <>
-                  <div className="script-picker">
-                    {(Object.keys(SCRIPT_LABELS) as ScriptId[]).map((id) => (
-                      <button
-                        key={id}
-                        className={`seg-btn ${panel === "script" && scriptId === id ? "is-on" : ""}`}
-                        onClick={() => {
-                          setScriptPick(id);
-                          setPanel("script");
-                        }}
-                        title={`${SCRIPT_LABELS[id].title}. ${SCRIPT_LABELS[id].ends}.`}
-                      >
-                        {SCRIPT_LABELS[id].short}
-                        {scriptPick === "auto" && scriptId === id && <em> auto</em>}
+                <div className="script-card">
+                  <div className="script-head">
+                    <div className="segmented" role="tablist" aria-label="What to say">
+                      {(Object.keys(SCRIPT_LABELS) as ScriptId[]).map((id) => (
+                        <button
+                          key={id}
+                          role="tab"
+                          aria-selected={panel === "script" && scriptId === id}
+                          className={`seg-btn ${panel === "script" && scriptId === id ? "is-on" : ""}`}
+                          onClick={() => {
+                            setScriptPick(id);
+                            setPanel("script");
+                          }}
+                          title={`${SCRIPT_LABELS[id].title}. ${SCRIPT_LABELS[id].ends}.`}
+                        >
+                          {SCRIPT_LABELS[id].short.replace(/^\d · /, "")}
+                          {scriptPick === "auto" && scriptId === id && <em>auto</em>}
+                        </button>
+                      ))}
+                      <button role="tab" aria-selected={panel === "frontdesk"} className={`seg-btn ${panel === "frontdesk" ? "is-on" : ""}`} onClick={() => setPanel("frontdesk")}>
+                        Front desk
                       </button>
-                    ))}
-                    <button className={`seg-btn ${panel === "frontdesk" ? "is-on" : ""}`} onClick={() => setPanel("frontdesk")}>
-                      Front desk
-                    </button>
-                    <button className={`seg-btn ${panel === "voicemail" ? "is-on" : ""}`} onClick={() => setPanel("voicemail")}>
-                      Voicemail
-                    </button>
-                    {panel === "script" && <span className="script-why muted small">{whyScript(current, scriptId)}</span>}
+                      <button role="tab" aria-selected={panel === "voicemail"} className={`seg-btn ${panel === "voicemail" ? "is-on" : ""}`} onClick={() => setPanel("voicemail")}>
+                        Voicemail
+                      </button>
+                    </div>
+                    {panel === "script" && <span className="script-why">{whyScript(current, scriptId)}</span>}
                   </div>
                   {panel === "script" ? (
                     <ScriptView lines={lines} />
@@ -410,17 +429,31 @@ export default function CallPage({
                   ) : (
                     <ScriptView lines={voicemailLines(current, lib)} />
                   )}
-                </>
+                </div>
               )}
-            </div>
-
-            <div className="obj-dock">
-              <div className="obj-dock-head">
-                <span className="obj-dock-title">Objections</span>
-                <span className="muted small">Tap one or press its number. Esc goes back to the script.</span>
-                <a className="link-btn small" href="#scripts">
-                  Edit
-                </a>
+              <div className="center-note">
+              <input
+                ref={noteRef}
+                className="note-input"
+                  aria-label="Quick note about this call"
+                placeholder="Quick note about this call (N)"
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+                }}
+              />
+              </div>
+            </section>
+            <aside className="call-rail" aria-label="Objections">
+              <div className="rail-head">
+                <div className="row between">
+                  <span className="rail-title">Objections</span>
+                  <a className="link-btn small" href="#scripts">
+                    Edit
+                  </a>
+                </div>
+                <span className="muted small">Tap one or press its number. Esc goes back.</span>
               </div>
               <div className="obj-grid">
                 {objs.map((o, i) => (
@@ -430,23 +463,13 @@ export default function CallPage({
                   </button>
                 ))}
               </div>
-            </div>
-          </section>
-        </div>
+            </aside>
+          </div>
+        </>
       )}
 
       {current && (
         <div className="action-bar">
-          <input
-            ref={noteRef}
-            className="note-input"
-            placeholder="Quick note about this call (N)"
-            value={note}
-            onChange={(e) => setNote(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") (e.target as HTMLInputElement).blur();
-            }}
-          />
           <div className="outcomes">
             <OutcomeBtn k="A" label="No answer" onClick={() => doLog("no_answer")} disabled={busy} />
             <OutcomeBtn k="V" label="Voicemail" onClick={() => doLog("voicemail")} disabled={busy} />
@@ -601,25 +624,11 @@ function EmptyQueue({ total, filters, onLower }: { total: number; filters: Filte
   );
 }
 
-function ProspectCard({ p, history }: { p: Doc<"prospects">; history: Doc<"calls">[] }) {
-  const key = useKey();
-  const update = useMutation(api.prospects.update);
-  const meetings = useQuery(api.meetings.forProspect, { key, prospectId: p._id });
-  const [owner, setOwner] = useState(p.ownerName);
-  const [conceptUrl, setConceptUrl] = useState(p.conceptUrl);
-  const [notes, setNotes] = useState(p.callNotes);
-
-  useEffect(() => {
-    setOwner(p.ownerName);
-    setConceptUrl(p.conceptUrl);
-    setNotes(p.callNotes);
-  }, [p._id, p.ownerName, p.conceptUrl, p.callNotes]);
-
-  const save = (patch: Parameters<typeof update>[0]["patch"]) => update({ key, id: p._id, patch });
-
+/** Who you're calling and the dial button, across the top of the call screen. */
+function ProspectHero({ p }: { p: Doc<"prospects"> }) {
   return (
-    <section className="panel card">
-      <div className="card-top">
+    <div className="call-hero">
+      <div className="hero-id">
         <div className="badges">
           <span className={`badge fit-${p.fit.toLowerCase() || "none"}`}>{p.fit || "No fit"}</span>
           <span className="badge">{STATUS_LABEL[p.callStatus]}</span>
@@ -637,24 +646,60 @@ function ProspectCard({ p, history }: { p: Doc<"prospects">; history: Doc<"calls
           )}
         </p>
       </div>
+      <div className="hero-dial">
+        <PhoneBlock p={p} />
+      </div>
+    </div>
+  );
+}
 
-      <PhoneBlock p={p} />
+/** Everything you might glance at mid-call, in the left column. */
+function ProspectSide({ p, history }: { p: Doc<"prospects">; history: Doc<"calls">[] }) {
+  const key = useKey();
+  const update = useMutation(api.prospects.update);
+  const meetings = useQuery(api.meetings.forProspect, { key, prospectId: p._id });
+  const [owner, setOwner] = useState(p.ownerName);
+  const [conceptUrl, setConceptUrl] = useState(p.conceptUrl);
+  const [notes, setNotes] = useState(p.callNotes);
+
+  useEffect(() => {
+    setOwner(p.ownerName);
+    setConceptUrl(p.conceptUrl);
+    setNotes(p.callNotes);
+  }, [p._id, p.ownerName, p.conceptUrl, p.callNotes]);
+
+  const save = (patch: Parameters<typeof update>[0]["patch"]) => update({ key, id: p._id, patch });
+
+  return (
+    <>
       <RecordBar />
 
       <label className="field">
         <span>Ask for</span>
         <input
           value={owner}
-          placeholder="Owner's name (check Google reviews or the About page)"
+          placeholder="Owner's name (Google reviews or the About page)"
           onChange={(e) => setOwner(e.target.value)}
           onBlur={() => owner !== p.ownerName && save({ ownerName: owner.trim() })}
         />
       </label>
 
-      <ProspectLinks p={p} />
-
       <NoteBox label="Your angle" text={p.whatToMention} lime />
       <ResearchPanel p={p} />
+      <ProspectLinks p={p} />
+
+      <label className="field">
+        <span>Your call notes</span>
+        <textarea
+          rows={3}
+          value={notes}
+          placeholder="Who answered, best time, what they said"
+          onChange={(e) => setNotes(e.target.value)}
+          onBlur={() => notes !== p.callNotes && save({ callNotes: notes })}
+        />
+      </label>
+
+      <NoteBox label="Notes" text={freeNotes(p.sheetNotes)} />
 
       <div className="concept">
         <label className="check">
@@ -669,18 +714,6 @@ function ProspectCard({ p, history }: { p: Doc<"prospects">; history: Doc<"calls
         />
       </div>
 
-      <NoteBox label="Notes" text={freeNotes(p.sheetNotes)} />
-
-      <label className="field">
-        <span>Your call notes</span>
-        <textarea
-          rows={3}
-          value={notes}
-          placeholder="Anything to remember next time: who answered, best time, what they said"
-          onChange={(e) => setNotes(e.target.value)}
-          onBlur={() => notes !== p.callNotes && save({ callNotes: notes })}
-        />
-      </label>
 
       <History p={p} calls={history} meetings={meetings} />
 
@@ -688,10 +721,9 @@ function ProspectCard({ p, history }: { p: Doc<"prospects">; history: Doc<"calls
         <summary>All details</summary>
         <ProspectFacts p={p} />
       </details>
-    </section>
+    </>
   );
 }
-
 
 /** Call recording for AI reviews: share the Google Voice tab once, then every call records itself. */
 function RecordBar() {

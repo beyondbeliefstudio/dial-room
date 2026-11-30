@@ -14,17 +14,20 @@ import ImportPage from "./pages/ImportPage";
 import ScriptsPage from "./pages/ScriptsPage";
 import { LibraryProvider } from "./library";
 import GoalRing from "./components/GoalRing";
+import Icon, { type IconName } from "./components/Icon";
 
 export type Page = "today" | "call" | "prospects" | "meetings" | "scripts" | "stats" | "import";
-const PAGES: { id: Page; label: string }[] = [
-  { id: "today", label: "Today" },
-  { id: "call", label: "Call" },
-  { id: "prospects", label: "Prospects" },
-  { id: "meetings", label: "Meetings" },
-  { id: "scripts", label: "Scripts" },
-  { id: "stats", label: "Stats" },
-  { id: "import", label: "Import" },
+const PAGES: { id: Page; label: string; icon: IconName; group: "work" | "setup" }[] = [
+  { id: "today", label: "Today", icon: "today", group: "work" },
+  { id: "call", label: "Call", icon: "call", group: "work" },
+  { id: "prospects", label: "Prospects", icon: "prospects", group: "work" },
+  { id: "meetings", label: "Meetings", icon: "meetings", group: "work" },
+  { id: "scripts", label: "Scripts", icon: "scripts", group: "setup" },
+  { id: "stats", label: "Stats", icon: "stats", group: "setup" },
+  { id: "import", label: "Import", icon: "import", group: "setup" },
 ];
+
+const BRAND_MARK = <Icon name="call" size={16} />;
 
 function pageFromHash(): Page {
   const h = window.location.hash.replace("#", "");
@@ -119,8 +122,11 @@ function Login({ onDone, checking }: { onDone: (k: string) => void; checking: bo
   return (
     <div className="center-screen">
       <form className="login-card" onSubmit={submit}>
-        <p className="eyebrow">Beyond Belief Web Design</p>
-        <h1 className="brand-big">Dial Room</h1>
+        <span className="brand-mark">{BRAND_MARK}</span>
+        <div>
+          <h1 className="brand-big">Dial Room</h1>
+          <p className="eyebrow">Beyond Belief Web Design</p>
+        </div>
         <p className="muted">Book the meeting. Not the sale.</p>
         {checking ? (
           <p className="muted">Checking your code…</p>
@@ -190,44 +196,73 @@ function Shell({ onSignOut }: { onSignOut: () => void }) {
   const today = days.get(ymd(new Date()));
   const run = useMemo(() => streak(days, goal), [days, goal]);
 
+  const current = PAGES.find((p) => p.id === page)!;
+  const navLink = (p: (typeof PAGES)[number]) => (
+    <button key={p.id} className={`side-link ${page === p.id ? "is-active" : ""}`} onClick={() => go(p.id)} title={p.label} aria-current={page === p.id ? "page" : undefined}>
+      <Icon name={p.icon} />
+      <span>{p.label}</span>
+    </button>
+  );
+
   return (
-    <div className="app">
-      <header className="topbar">
-        <div className="brand">
-          <span className="brand-mark" aria-hidden>
-            <svg viewBox="0 0 64 64" width="26" height="26">
-              <path d="M22 18c2 0 4 5 4 7s-3 3-3 5c1 4 6 9 10 10 2 0 3-3 5-3s7 2 7 4c0 3-3 6-6 6-11 0-21-10-21-21 0-3 2-8 4-8z" fill="currentColor" />
-            </svg>
-          </span>
-          <span className="brand-name">Dial Room</span>
+    <div className={`app${page === "call" ? " is-focus" : ""}`}>
+      <aside className="sidebar">
+        <div className="side-brand">
+          <span className="brand-mark">{BRAND_MARK}</span>
+          <div>
+            <strong>Dial Room</strong>
+            <span>Beyond Belief</span>
+          </div>
         </div>
-        <nav className="tabs" aria-label="Sections">
-          {PAGES.map((p) => (
-            <button key={p.id} className={`tab ${page === p.id ? "is-active" : ""}`} onClick={() => go(p.id)}>
-              {p.label}
-            </button>
-          ))}
+        <nav className="side-nav" aria-label="Sections">
+          {PAGES.filter((p) => p.group === "work").map(navLink)}
         </nav>
-        <div className="today">
-          <GoalRing value={today?.dials ?? 0} goal={goal} />
-          <div className="today-stat">
-            <strong>{today?.conversations ?? 0}</strong>
-            <span>convos</span>
+        <nav className="side-nav" aria-label="Setup">
+          <span className="side-label">Setup</span>
+          {PAGES.filter((p) => p.group === "setup").map(navLink)}
+        </nav>
+        <div className="side-foot">
+          <div className="progress-card">
+            <GoalRing value={today?.dials ?? 0} goal={goal} />
+            <div className="progress-stats">
+              <div>
+                <strong>{today?.conversations ?? 0}</strong>
+                <span>convos</span>
+              </div>
+              <div>
+                <strong className={today?.booked ? "is-win" : ""}>{today?.booked ?? 0}</strong>
+                <span>booked</span>
+              </div>
+              <div title="Days in a row hitting your dial goal (weekends don't count against you)">
+                <strong>{run}</strong>
+                <span>day streak</span>
+              </div>
+            </div>
           </div>
-          <div className="today-stat">
-            <strong className={today?.booked ? "lime" : ""}>{today?.booked ?? 0}</strong>
-            <span>booked</span>
-          </div>
-          <div className="today-stat" title="Days in a row hitting your dial goal (weekends don't count against you)">
-            <strong>{run}</strong>
-            <span>day streak</span>
-          </div>
-          <button className="btn btn-ghost btn-small" onClick={onSignOut} title="Sign out">
-            Sign out
+          <button className="side-link" onClick={onSignOut} title="Sign out">
+            <Icon name="signout" />
+            <span>Sign out</span>
           </button>
         </div>
-      </header>
-      <main className="main">
+      </aside>
+      <div className="main-wrap">
+        {page !== "call" && (
+          <header className="topbar">
+            <div className="crumbs">
+              <span>Dial Room</span>
+              <span className="sep">/</span>
+              <Icon name={current.icon} size={15} />
+              <strong>{current.label}</strong>
+            </div>
+            <div className="topbar-actions">
+              <button className="btn btn-primary btn-small" onClick={() => go("call")}>
+                <Icon name="call" size={15} />
+                Start calling
+              </button>
+            </div>
+          </header>
+        )}
+      <main className={`main${page === "call" ? " is-call" : ""}`}>
         {page === "today" && (
           <TodayPage
             todayDials={today?.dials ?? 0}
@@ -271,6 +306,7 @@ function Shell({ onSignOut }: { onSignOut: () => void }) {
         {page === "stats" && <StatsPage calls={calls ?? []} goal={goal} />}
         {page === "import" && <ImportPage />}
       </main>
+      </div>
     </div>
   );
 }

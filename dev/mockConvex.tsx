@@ -6,6 +6,10 @@ import { fixtures } from "./fixtures";
 
 type State = typeof fixtures;
 let state: State = structuredClone(fixtures);
+// The first two prospects come pre-researched so the Research box and "What's wrong?" show real-looking data
+queueMicrotask(() => {
+  state = { ...state, prospects: state.prospects.map((x: any, i: number) => (i < 2 ? { ...x, research: SAMPLE_RESEARCH } : x)) };
+});
 const subs = new Set<() => void>();
 const emit = () => subs.forEach((f) => f());
 const subscribe = (f: () => void) => (subs.add(f), () => subs.delete(f));
@@ -76,6 +80,12 @@ export function useMutation(ref: any) {
       emit();
       return null;
     }
+    if (name === "research:start" || name === "research:startMany") {
+      const ids: string[] = args.ids ?? [args.id];
+      state = { ...state, prospects: state.prospects.map((x: any) => (ids.includes(x._id) ? { ...x, research: SAMPLE_RESEARCH } : x)) };
+      emit();
+      return { started: ids.length };
+    }
     if (name === "prospects:update") {
       state = { ...state, prospects: state.prospects.map((x: any) => x._id === args.id ? { ...x, ...args.patch } : x) };
       emit();
@@ -84,8 +94,29 @@ export function useMutation(ref: any) {
   };
 }
 
+export function useAction(_ref: any) {
+  return async (_args: any) => null;
+}
+
 export function useConvex() {
   return { query: async (ref: any, args: any) => run(getFunctionName(ref), args) };
 }
 export class ConvexReactClient { constructor(_url: string) {} }
 export function ConvexProvider({ children }: { children: ReactNode }) { return <>{children}</>; }
+
+const SAMPLE_RESEARCH = {
+  status: "done",
+  at: Date.now() - 3600000,
+  url: "https://example.com",
+  scores: { performance: 34, accessibility: 78, seo: 82, bestPractices: 92 },
+  issues: [
+    { title: "Slow on phones (34/100)", detail: "Google's speed test scores it 34 out of 100 on mobile, and the main content takes 6.2 s to show up. Slow sites lose visitors before they ever call.", say: "a 34 out of 100 speed score on phones" },
+    { title: "No meta description", detail: "Google has to make up the text under their search result, so it rarely sells the business.", say: "no meta description, so Google makes up the text under their search result" },
+    { title: "12 images with no alt text", detail: "Images are missing descriptions, which hurts accessibility and gives Google less to go on.", say: "12 images with no descriptions for Google or screen readers" },
+  ],
+  competitors: [
+    { name: "Clavey Plumbing & Drains", website: "claveyplumbing.com", town: "Waxhaw", note: "Family-owned, 4.8 on Google, clean modern site" },
+    { name: "Rooter Pro Plumbing", website: "rooterproplumbing.com", town: "Monroe", note: "Strong reviews and a fast booking page" },
+    { name: "Union County Plumbing", website: "ucplumbing.com", town: "Indian Trail", note: "Service-area pages for every town" },
+  ],
+};
