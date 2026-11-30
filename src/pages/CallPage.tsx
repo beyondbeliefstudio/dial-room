@@ -453,11 +453,11 @@ export default function CallPage({
                     Edit
                   </a>
                 </div>
-                <span className="muted small">Tap one or press its number. Esc goes back.</span>
+                <span className="muted small">Start with the go-to on any pushback. Tap one or press its number. Esc goes back.</span>
               </div>
               <div className="obj-grid">
                 {objs.map((o, i) => (
-                  <button key={o.key} className={`obj-tile ${openObj === i ? "is-on" : ""}`} onClick={() => pickObjection(i)} title={o.title}>
+                  <button key={o.key} className={`obj-tile ${o.key === "objection.goto" ? "is-goto" : ""} ${openObj === i ? "is-on" : ""}`} onClick={() => pickObjection(i)} title={o.title}>
                     {i < 10 && <kbd>{(i + 1) % 10}</kbd>}
                     <span>{shortLabel(o)}</span>
                   </button>

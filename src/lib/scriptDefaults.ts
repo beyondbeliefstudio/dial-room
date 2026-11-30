@@ -32,24 +32,36 @@ export const DEFAULT_SCRIPTS: ScriptDef[] = [
     category: "call",
     order: 1,
     title: "Script 1 · Follow-up call",
-    note: "One breath: who, why, what. Identical to the cold call except the line about what you already sent them.",
-    body: `Hey {name}, it's Chris, web designer right down the road in Monroe. I sent you {sentNote} {since}. Quick reason I'm calling: when people compare three or four {trade} online, they almost always call the one that looks the most trustworthy. That's what I build. Can I grab 15 minutes {day1} or {day2} morning to show you what that could look like for {businessShort}?`,
+    note: "Greet them, let them answer, then who, why, what. Identical to the cold call except the line about what you already sent them. Assume the meeting: no asking for permission or a minute of their time.",
+    body: `Hey, {greeting}, it's Chris from Beyond Belief Web Design. How's it going?
+
+(Stop and let them answer. Don't start the pitch until they do.)
+
+Good to hear. I'm a web designer right down the road in Monroe, and I sent you {sentNote} {since}. Quick reason I'm calling: when people compare three or four {trade} online, they almost always call the one that looks the most trustworthy. That's what I build. Can I grab 15 minutes {day1} or {day2} morning to show you what that could look like for {businessShort}?`,
   },
   {
     key: "call.cold",
     category: "call",
     order: 2,
     title: "Script 2 · Cold call",
-    note: "One breath: who, why, what. Identical to the follow-up except it doesn't mention an earlier message.",
-    body: `Hey {name}, it's Chris, web designer right down the road in Monroe. Quick reason I'm calling: when people compare three or four {trade} online, they almost always call the one that looks the most trustworthy. That's what I build. Can I grab 15 minutes {day1} or {day2} morning to show you what that could look like for {businessShort}?`,
+    note: "Greet them, let them answer, then who, why, what. Identical to the follow-up except it doesn't mention an earlier message. Assume the meeting: no asking for permission or a minute of their time.",
+    body: `Hey, {greeting}, it's Chris from Beyond Belief Web Design. How's it going?
+
+(Stop and let them answer. Don't start the pitch until they do.)
+
+Good to hear. I'm a web designer right down the road in Monroe. Quick reason I'm calling: when people compare three or four {trade} online, they almost always call the one that looks the most trustworthy. That's what I build. Can I grab 15 minutes {day1} or {day2} morning to show you what that could look like for {businessShort}?`,
   },
   {
     key: "call.quick",
     category: "call",
     order: 2.5,
     title: "Script 3 · Quick pitch",
-    note: "For when they pick up busy or mid-job. One breath, then stop talking.",
-    body: `Hey {name}, Chris, local web designer {monroeShort}. I build sites that make businesses look like the obvious pick when people are comparing {trade}. Can I grab 15 minutes {day1} or {day2} to show you an idea for {businessShort}?`,
+    note: "For when they sound busy or mid-job. Same greeting, a shorter pitch, then stop talking.",
+    body: `Hey, {greeting}, it's Chris from Beyond Belief Web Design. How's it going?
+
+(Stop and let them answer. Don't start the pitch until they do.)
+
+Good to hear. I'm a local web designer {monroeShort}. I build sites that make businesses look like the obvious pick when people are comparing {trade}. Can I grab 15 minutes {day1} or {day2} to show you an idea for {businessShort}?`,
   },
   {
     key: "call.frontdesk",
@@ -91,6 +103,17 @@ Perfect, that helps a lot. I'll work that in and talk to you {when}.
   },
 
   // ---------- Objections ----------
+  {
+    key: "objection.goto",
+    category: "objection",
+    short: "Go-to response",
+    order: -2,
+    title: "Go-to for any pushback",
+    body: `{if:issues} Totally fair. Real quick though: when I looked at {businessShort}, I found a few technical things hurting your site and your ranking, like {issues}, and I'll gladly walk you through all of it when we meet. But mainly, I want to make sure you're the obvious choice and the most trustworthy pick when customers compare you against {rivals}. What's your calendar like {day1} or {day2}?
+{if:!issues} Totally fair. Real quick though, one thing that jumped out when I looked at {businessShort}: {angle}. I'll gladly walk you through the rest when we meet. But mainly, I want to make sure you're the obvious choice and the most trustworthy pick when customers compare you against {rivals}. What's your calendar like {day1} or {day2}?`,
+    body2: "Totally fair. When you pull up your site next to your competitors', which one would you call first? The reason I ask is that's really the test. Most people call whoever looks the most established and trustworthy, and that's exactly what I'd show you on the homepage.",
+    note: "Your first answer to almost anything: not interested, already have a site, too busy, just send it. Rattle off the issues, name the competitors, ask for the day. If they push back a second time, tap the specific objection.",
+  },
   {
     key: "objection.who-is-this",
     category: "objection",
