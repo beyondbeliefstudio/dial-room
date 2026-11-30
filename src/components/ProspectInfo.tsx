@@ -169,6 +169,101 @@ export function NoteBox({ label, text, lime }: { label: string; text: string; li
   );
 }
 
+type Research = {
+  status: "running" | "done" | "error";
+  at: number;
+  error?: string;
+  url?: string;
+  scores?: { performance?: number; accessibility?: number; seo?: number; bestPractices?: number };
+  issues: { title: string; detail: string; say: string }[];
+  competitors: { name: string; website?: string; town?: string; note?: string }[];
+  competitorError?: string;
+};
+
+const SCORE_LABELS = [
+  ["performance", "Speed"],
+  ["accessibility", "Accessibility"],
+  ["seo", "SEO"],
+  ["bestPractices", "Best practices"],
+] as const;
+
+/** Site issues and local competitors, for "What's wrong with my website?" */
+export function ResearchPanel({ p }: { p: Doc<"prospects"> }) {
+  const key = useKey();
+  const start = useMutation(api.research.start);
+  const [err, setErr] = useState("");
+  const r = p.research as Research | undefined;
+  const running = r?.status === "running" && Date.now() - r.at < 5 * 60000;
+  const run = () => {
+    setErr("");
+    start({ key, id: p._id }).catch((e: unknown) => setErr(e instanceof Error ? e.message : String(e)));
+  };
+  return (
+    <div className="research">
+      <div className="research-head">
+        <span className="angle-label">Research</span>
+        {r?.status === "done" && <span className="muted small">{relative(r.at)}</span>}
+        <button className="link-btn small" onClick={run} disabled={running}>
+          {running ? "Researching… about a minute" : r ? "Run again" : "Research this prospect"}
+        </button>
+      </div>
+      {!r && !running && <p className="muted small">Finds what's hurting their site and 3 to 5 local competitors, for "What's wrong with my website?"</p>}
+      {r?.scores && (
+        <div className="score-row">
+          {SCORE_LABELS.map(([k, label]) =>
+            r.scores?.[k] === undefined ? null : (
+              <span key={k} className={`score-chip ${scoreTone(r.scores[k]!)}`} title={`Google Lighthouse ${label}, mobile`}>
+                {label} <strong>{r.scores[k]}</strong>
+              </span>
+            ),
+          )}
+        </div>
+      )}
+      {r && r.issues.length > 0 && (
+        <div className="research-block">
+          <span className="research-sub">What's hurting the site</span>
+          <ol>
+            {r.issues.map((i) => (
+              <li key={i.title}>
+                <strong>{i.title}.</strong> <span className="muted">{i.detail}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+      {r && r.competitors.length > 0 && (
+        <div className="research-block">
+          <span className="research-sub">Competitors to name</span>
+          <ul>
+            {r.competitors.map((c) => (
+              <li key={c.name}>
+                <strong>{c.name}</strong>
+                {c.town && <span className="muted"> · {c.town}</span>}
+                {c.website && (
+                  <>
+                    {" "}
+                    <a href={toUrl(c.website)} target="_blank" rel="noreferrer">
+                      {prettyUrl(c.website)}
+                    </a>
+                  </>
+                )}
+                {c.note && <div className="muted small">{c.note}</div>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {r?.competitorError && <p className="error-text small">Competitors: {r.competitorError}</p>}
+      {r?.error && <p className="error-text small">{r.error}</p>}
+      {err && <p className="error-text small">{err}</p>}
+    </div>
+  );
+}
+
+function scoreTone(n: number): string {
+  return n >= 90 ? "is-good" : n >= 50 ? "is-ok" : "is-bad";
+}
+
 const LANE_LABEL: Record<TimelineItem["lane"], string> = {
   Email: "Email",
   Facebook: "Facebook",

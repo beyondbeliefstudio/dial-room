@@ -128,9 +128,10 @@ Perfect, that helps a lot. I'll work that in and talk to you {when}.
     short: "What's wrong?",
     order: 0.7,
     title: "What's wrong with my website? / Name one thing",
-    body: "Fair question. One thing that jumped out when I looked: {angle}. But honestly, that's not really why I'm calling. Even with that fixed, I don't think your site is the most trusted, best-looking one in your market yet, not next to your competitors. That's what I'd build for you, and it's a lot easier to show you than list it all over the phone. What's your calendar like {day1} or {day2}?",
+    body: `{if:issues} Fair question. I could give you a list of technical things hurting your site and your ranking, like {issues}, and I'll gladly walk you through all of it when we meet. But mainly, I want to make sure you're the obvious choice and the most trustworthy pick when customers compare you against {rivals}. What's your calendar like {day1} or {day2}?
+{if:!issues} Fair question. One thing that jumped out when I looked: {angle}. I'll gladly walk you through the rest when we meet. But mainly, I want to make sure you're the obvious choice and the most trustworthy pick when customers compare you against {rivals}. What's your calendar like {day1} or {day2}?`,
     body2: "Totally fair. When you pull up your site next to your competitors', which one would you call first? The reason I ask is that's really the test. Most people call whoever looks the most established and trustworthy, and that's exactly what I'd show you on the homepage.",
-    note: "The highlighted part is your research from \"Your angle\" on the left. Say it in your own words, one thing only, and don't critique the whole site: the rest is for the meeting. Then pivot: this isn't about fixing problems, it's about being the most trusted, best-looking site in their market.",
+    note: "The highlighted parts come from the Research box on the left. Rattle off the issues quickly, then name the competitors: that's what shows you did your homework. Don't explain the technical stuff on the phone, save it for the meeting.",
   },
   {
     key: "objection.send",

@@ -15,6 +15,7 @@ import type * as lib from "../lib.js";
 import type * as meetings from "../meetings.js";
 import type * as prospects from "../prospects.js";
 import type * as queue from "../queue.js";
+import type * as research from "../research.js";
 import type * as reviews from "../reviews.js";
 import type * as scripts from "../scripts.js";
 import type * as settings from "../settings.js";
@@ -33,6 +34,7 @@ declare const fullApi: ApiFromModules<{
   meetings: typeof meetings;
   prospects: typeof prospects;
   queue: typeof queue;
+  research: typeof research;
   reviews: typeof reviews;
   scripts: typeof scripts;
   settings: typeof settings;

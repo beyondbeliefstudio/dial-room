@@ -65,6 +65,8 @@ export default defineSchema({
     lastOutcome: v.optional(outcome),
     nextCallAt: v.number(), // ms timestamp, 0 = call any time
     updatedAt: v.number(),
+    // Site issues and local competitors (convex/research.ts)
+    research: v.optional(v.any()),
   })
     .index("by_importKey", ["importKey"])
     .index("by_callStatus_and_nextCallAt", ["callStatus", "nextCallAt"]),

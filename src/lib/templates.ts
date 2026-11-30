@@ -42,6 +42,8 @@ export const PLACEHOLDERS: { name: string; means: string }[] = [
   { name: "day2", means: "The business day after that" },
   { name: "day1Ask", means: "\"tomorrow afternoon\" or \"Monday afternoon\"" },
   { name: "window", means: "\"tomorrow or later this week\", or \"Monday or later in the week\" from a Friday" },
+  { name: "issues", means: "Three things hurting their site, from the research (\"a 34 out of 100 speed score on phones, no meta description, ...\")" },
+  { name: "rivals", means: "Their competitors by name from the research (\"companies like Kraus Roofing, Peak Roofing, and Ridgeline\"), or \"the other roofers around you\"" },
   { name: "angle", means: "One thing from your research (\"Your angle\" on the prospect), for the \"What's wrong with my site?\" rebuttal" },
   { name: "priority", means: "What their kind of business cares about most" },
   { name: "outcomes", means: "The outcomes you help their kind of business with" },
@@ -163,6 +165,28 @@ export function laterMonthWords(now = new Date()): string {
   return addDays(startOfDay(now), 45).toLocaleDateString("en-US", { month: "long" });
 }
 
+type ResearchShape = { status?: string; issues?: { say?: string }[]; competitors?: { name?: string }[] };
+const researchOf = (p: P): ResearchShape | undefined => (p as { research?: ResearchShape }).research;
+
+/** "a, b, and c" */
+export function listWords(items: string[]): string {
+  if (items.length <= 1) return items[0] ?? "";
+  if (items.length === 2) return `${items[0]} and ${items[1]}`;
+  return `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
+}
+
+/** The researched site issues, ready to say out loud. */
+function issueWords(p: P): string | null {
+  const says = (researchOf(p)?.issues ?? []).map((i) => i.say?.trim()).filter((s): s is string => !!s);
+  return says.length ? listWords(says.slice(0, 3)) : null;
+}
+
+/** Competitors by name, or the trade in general when there's no research yet. */
+function rivalWords(p: P, trade: string): string {
+  const names = (researchOf(p)?.competitors ?? []).map((c) => c.name?.trim()).filter((s): s is string => !!s);
+  return names.length ? `companies like ${listWords(names.slice(0, 3))}` : `the other ${trade} around you`;
+}
+
 /** The research note, cleaned up to read inside a sentence (no trailing period). */
 function angleWords(note: string | undefined): string | null {
   const t = (note ?? "").trim().replace(/\s+/g, " ").replace(/[.\s]+$/, "");
@@ -199,6 +223,8 @@ export function buildVars(p: P, now = new Date(), extra: Vars = {}): { vars: Var
     day1Ask: day1 === "tomorrow" ? "tomorrow afternoon" : `${day1} afternoon`,
     window: day1 === "tomorrow" ? "tomorrow or later this week" : d1.getDay() > now.getDay() ? `${day1} or later this week` : `${day1} or later in the week`,
     angle: angleWords(p.whatToMention),
+    issues: issueWords(p),
+    rivals: rivalWords(p, tradeWords(p.industry)),
     priority: lines.priority,
     outcomes: lines.outcomes,
     rating: p.googleRating || null,
@@ -225,6 +251,7 @@ export function buildVars(p: P, now = new Date(), extra: Vars = {}): { vars: Var
     noname: !name,
     concept: !!p.conceptBuilt,
     noconcept: !p.conceptBuilt,
+    issues: !!issueWords(p),
   };
   return { vars, flags };
 }

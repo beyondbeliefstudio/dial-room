@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, test } from "vitest";
 import { parseTsv, toSheetRows } from "../src/lib/tsv";
-import { autoScript, buildScript, fill, objections, scriptVars } from "../src/lib/script";
+import { autoScript, buildScript, fill, objectionSegs, objections, scriptVars } from "../src/lib/script";
 import { DEFAULT_SCRIPTS, makeLibrary } from "../src/lib/scriptDefaults";
 import { renderPlain, buildVars } from "../src/lib/templates";
 const OBJECTIONS = objections();
@@ -129,9 +129,25 @@ describe("scripts", () => {
     expect(named[0].kind === "say" && named[0].segs.map((s) => s.text).join("")).toBe(
       "Hey Harvey, it's Chris, web designer right down the road in Monroe. I sent you an email last week. Quick reason I'm calling: when people compare three or four plumbing companies online, they almost always call the one that looks the most trustworthy. That's what I build. Can I grab 15 minutes Monday or Tuesday morning to show you what that could look like for Harvey's Plumbing?",
     );
-    for (const o of OBJECTIONS) {
-      for (const t of [o.body, o.body2 ?? "", o.note ?? ""]) expect(fill(t, v).some((s) => s.missing)).toBe(false);
+    // Researched and not-yet-researched prospects both fill completely (each line only shows when its condition holds)
+    const researched = prospect({
+      research: {
+        status: "done",
+        at: Date.now(),
+        issues: [{ title: "Slow", detail: "", say: "a 34 out of 100 speed score on phones" }, { title: "Meta", detail: "", say: "no meta description" }],
+        competitors: [{ name: "Kraus Plumbing" }, { name: "Peak Plumbing" }],
+      },
+    } as never);
+    for (const p of [prospect(), researched]) {
+      for (const o of OBJECTIONS) {
+        for (const t of [o.body, o.body2 ?? "", o.note ?? ""]) expect(objectionSegs(t, p, wed).some((s) => s.missing), o.title).toBe(false);
+      }
     }
+    const wrong = OBJECTIONS.find((o) => o.key === "objection.whats-wrong")!;
+    expect(objectionSegs(wrong.body, researched, wed).map((s) => s.text).join("")).toContain(
+      "like a 34 out of 100 speed score on phones and no meta description, and I'll gladly walk you through all of it when we meet. But mainly, I want to make sure you're the obvious choice and the most trustworthy pick when customers compare you against companies like Kraus Plumbing and Peak Plumbing.",
+    );
+    expect(objectionSegs(wrong.body, prospect(), wed).map((s) => s.text).join("")).toContain("compare you against the other plumbing companies around you.");
   });
 
   test("tomorrow wording on a normal weekday, other counties get 'down the road'", () => {
@@ -231,5 +247,25 @@ describe("spoken business names", () => {
     expect(spokenBusiness("Southlands Fence - Charlotte, NC")).toBe("Southlands Fence");
     expect(spokenBusiness("Boatwright Electric Co")).toBe("Boatwright Electric");
     expect(spokenBusiness("Harvey's Plumbing")).toBe("Harvey's Plumbing");
+  });
+});
+
+describe("site research", () => {
+  test("picks the three issues most likely to cost calls, in plain words", async () => {
+    const { pickIssues } = await import("../convex/research");
+    const audit = (id: string, score: number | null, extra: object = {}) => [id, { id, score, scoreDisplayMode: "binary", ...extra }] as const;
+    const audits = Object.fromEntries([
+      audit("is-on-https", 1),
+      audit("meta-description", 0),
+      audit("image-alt", 0, { details: { items: [{}, {}, {}] } }),
+      audit("color-contrast", 0),
+      audit("largest-contentful-paint", 0.1, { scoreDisplayMode: "numeric", displayValue: "6.2 s" }),
+    ]);
+    const issues = pickIssues(audits, { performance: 34, accessibility: 71, seo: 82 });
+    expect(issues.map((i) => i.title)).toEqual(["Slow on phones (34/100)", "No meta description", "3 images with no alt text"]);
+    expect(issues[0].say).toBe("a 34 out of 100 speed score on phones");
+    expect(issues[0].detail).toContain("takes 6.2 s to show up");
+    // A clean site falls back to its weakest scores
+    expect(pickIssues({}, { performance: 95, accessibility: 88, seo: 84 }).map((i) => i.title)).toEqual(["SEO basics score 84/100", "Accessibility score 88/100"]);
   });
 });

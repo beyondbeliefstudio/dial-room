@@ -61,6 +61,8 @@ export default function TodayPage({
   const calls = useQuery(api.calls.since, { key, since });
   const { skipped, skip } = useSkipped(ymd(now));
   const [openId, setOpenId] = useState<Id<"prospects"> | null>(null);
+  const researchMany = useMutation(api.research.startMany);
+  const [researchNote, setResearchNote] = useState("");
 
   const day = useMemo(
     () =>
@@ -136,13 +138,32 @@ export default function TodayPage({
         note="Everyone you emailed or messaged on the last business day, plus callbacks. Call them before anything else goes out."
         action={
           callList.length > 0 ? (
-            <button className="btn btn-primary btn-small" onClick={() => onStartList(callList.map((c) => c.p._id))}>
-              Start calling ({callList.length})
-            </button>
+            <div className="row gap">
+              {(() => {
+                const todo = callList.filter((c) => !(c.p.research as { status?: string } | undefined)?.status).map((c) => c.p._id);
+                return todo.length > 0 ? (
+                  <button
+                    className="btn btn-ghost btn-small"
+                    title="Finds what's hurting each site and 3 to 5 local competitors, for &quot;What's wrong with my website?&quot;"
+                    onClick={() =>
+                      researchMany({ key, ids: todo })
+                        .then((r) => setResearchNote(`Researching ${r.started}. About ${Math.max(1, Math.ceil((r.started * 15) / 60))} min.`))
+                        .catch((e: unknown) => setResearchNote(e instanceof Error ? e.message : String(e)))
+                    }
+                  >
+                    Research call list ({todo.length})
+                  </button>
+                ) : null;
+              })()}
+              <button className="btn btn-primary btn-small" onClick={() => onStartList(callList.map((c) => c.p._id))}>
+                Start calling ({callList.length})
+              </button>
+            </div>
           ) : undefined
         }
         empty="Nobody to call right now. Send today's emails and they'll be on tomorrow's list."
       >
+        {researchNote && <p className="muted small">{researchNote}</p>}
         {callList.map((item) => (
           <CallRow key={item.p._id} item={item} onCall={() => onCall(item.p._id)} onDetails={() => setOpenId(item.p._id)} onSkip={() => skip(item.p._id)} />
         ))}

@@ -7,7 +7,7 @@ import { STATUS_LABEL } from "../lib/labels";
 import { fromLocalInput, relative, toLocalInput } from "../lib/dates";
 import { hasPriorTouch } from "../lib/script";
 import Modal from "../components/Modal";
-import { History, NoteBox, PhoneBlock, ProspectFacts, ProspectLinks } from "../components/ProspectInfo";
+import { History, NoteBox, PhoneBlock, ProspectFacts, ProspectLinks, ResearchPanel } from "../components/ProspectInfo";
 import { freeNotes } from "../lib/timeline";
 
 type SortKey = "business" | "next" | "attempts" | "fit";
@@ -247,6 +247,7 @@ export function ProspectDrawer({ p, onClose, onCall }: { p: Doc<"prospects">; on
           <PhoneBlock p={p} />
           <ProspectLinks p={p} />
           <NoteBox label="Your angle" text={p.whatToMention} lime />
+          <ResearchPanel p={p} />
           <History p={p} calls={history} meetings={meetings} />
           <NoteBox label="Notes" text={freeNotes(p.sheetNotes)} />
           <ProspectFacts p={p} />

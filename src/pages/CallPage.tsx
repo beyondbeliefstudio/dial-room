@@ -22,7 +22,7 @@ import BookModal, { type MeetingDraft } from "../components/BookModal";
 import Confetti from "../components/Confetti";
 import { relative } from "../lib/dates";
 import { googleVoiceUrl } from "../lib/links";
-import { History, NoteBox, PhoneBlock, ProspectFacts, ProspectLinks } from "../components/ProspectInfo";
+import { History, NoteBox, PhoneBlock, ProspectFacts, ProspectLinks, ResearchPanel } from "../components/ProspectInfo";
 import { freeNotes } from "../lib/timeline";
 import * as recorder from "../lib/recorder";
 import { OUTCOME_LABEL, STATUS_LABEL } from "../lib/labels";
@@ -115,6 +115,7 @@ export default function CallPage({
   const [scriptPick, setScriptPick] = useState<ScriptId | "auto">("auto");
   const [panel, setPanel] = useState<Panel>("script");
   const [openObj, setOpenObj] = useState<number | null>(null); // the rebuttal showing in place of the script
+  const startResearch = useMutation(api.research.start);
   const [modal, setModal] = useState<null | { kind: "callback"; outcome: "front_desk" | "callback" | "not_now" } | { kind: "book" }>(null);
   const [toast, setToast] = useState<null | { text: string; callId: Id<"calls"> | null; good?: boolean }>(null);
   const [burst, setBurst] = useState(0);
@@ -130,7 +131,10 @@ export default function CallPage({
       setScriptPick("auto");
       setPanel("script");
       setOpenObj(null);
+      // No research yet: start it so the "What's wrong?" answer has issues and competitors to name
+      if (!current.research) startResearch({ key, id: current._id }).catch(() => {});
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current?._id]);
 
   useEffect(() => {
@@ -650,6 +654,7 @@ function ProspectCard({ p, history }: { p: Doc<"prospects">; history: Doc<"calls
       <ProspectLinks p={p} />
 
       <NoteBox label="Your angle" text={p.whatToMention} lime />
+      <ResearchPanel p={p} />
 
       <div className="concept">
         <label className="check">

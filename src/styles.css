@@ -194,6 +194,20 @@ input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--lime); p
   background: var(--panel-2); border: 1px solid var(--line);
 }
 .angle { background: var(--lime-soft); border-color: rgba(200, 255, 58, .22); }
+.research { display: grid; gap: 10px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--panel); }
+.research-head { display: flex; align-items: baseline; gap: 10px; }
+.research-head .link-btn { margin-left: auto; }
+.research-sub { font-size: 12px; font-weight: 700; color: var(--text); }
+.research-block { display: grid; gap: 6px; }
+.research-block ol, .research-block ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; line-height: 1.45; }
+.score-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.score-chip { font-size: 12px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); }
+.score-chip strong { color: var(--text); margin-left: 2px; }
+.score-chip.is-bad { border-color: rgba(255, 107, 107, .45); }
+.score-chip.is-bad strong { color: #ff8a8a; }
+.score-chip.is-ok { border-color: rgba(255, 196, 77, .45); }
+.score-chip.is-ok strong { color: var(--amber); }
+.score-chip.is-good strong { color: var(--mint); }
 .angle-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .angle .angle-label { color: var(--lime); }
 .concept { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; }
