@@ -40,6 +40,7 @@ export const PLACEHOLDERS: { name: string; means: string }[] = [
   { name: "since", means: "\"the other day\", \"last week\" or \"a little while back\"" },
   { name: "day1", means: "Next business day (\"tomorrow\" or \"Monday\")" },
   { name: "day2", means: "The business day after that" },
+  { name: "soon", means: "\"later this week\", \"early next week\" or \"in the next couple of days\", matching {day1} and {day2}" },
   { name: "day1Name", means: "Next business day by name (\"Tuesday\"), for messages they might read later" },
   { name: "day2Name", means: "The business day after that, by name (\"Wednesday\")" },
   { name: "day1Ask", means: "\"tomorrow afternoon\" or \"Monday afternoon\"" },
@@ -197,6 +198,15 @@ function angleWords(note: string | undefined): string | null {
   return t || null;
 }
 
+/** How to say "around day1 and day2" in one phrase. */
+export function soonWords(now: Date, d1: Date, d2: Date): string {
+  const weekOf = (d: Date) => addDays(startOfDay(d), -d.getDay()).getTime();
+  const thisWeek = weekOf(now);
+  if (weekOf(d1) === thisWeek && weekOf(d2) === thisWeek) return "later this week";
+  if (weekOf(d1) !== thisWeek && weekOf(d2) !== thisWeek) return "early next week";
+  return "in the next couple of days";
+}
+
 export function buildVars(p: P, now = new Date(), extra: Vars = {}): { vars: Vars; flags: Flags } {
   const [d1, d2] = nextBusinessDays(now, 2);
   const day1 = dayWord(d1, now);
@@ -224,6 +234,7 @@ export function buildVars(p: P, now = new Date(), extra: Vars = {}): { vars: Var
     since: sinceWords(p.dateSent, now),
     day1,
     day2,
+    soon: soonWords(now, d1, d2),
     day1Name: weekday(d1),
     day2Name: weekday(d2),
     day1Ask: day1 === "tomorrow" ? "tomorrow afternoon" : `${day1} afternoon`,

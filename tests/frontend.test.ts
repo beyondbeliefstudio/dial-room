@@ -61,7 +61,7 @@ describe("scripts", () => {
       .map((l) => ("segs" in l ? l.segs.map((s) => s.text).join("") : l.text))
       .join("\n");
     expect(opener).toContain("Hey, good morning, it's Chris from Beyond Belief Web Design. How's it going?");
-    expect(opener).toContain("Good to hear. I'm a web designer right down the road in Monroe.");
+    expect(opener).toContain("Good, yeah. The reason I'm reaching out is I'm a web designer right down the road in Monroe.");
     expect(opener).toContain(`when people compare three or four ${v.trade} online`);
   });
 
@@ -73,8 +73,7 @@ describe("scripts", () => {
       const follow = say("followup", p);
       const cold = say("cold", p);
       expect(follow.length).toBe(cold.length);
-      const intro = "web designer right down the road in Monroe";
-      expect(follow.join("\n")).toBe(cold.join("\n").replace(`${intro}. `, `${intro}, and I sent you an email ${scriptVars(p, at).since}. `));
+      expect(follow.join("\n")).toBe(cold.join("\n").replace("I know I caught you out of the blue. I was", `I sent you an email ${scriptVars(p, at).since}, and I was`));
     }
   });
 
@@ -88,8 +87,8 @@ describe("scripts", () => {
         expect(lines[0]).toBe("Hey, good morning, it's Chris from Beyond Belief Web Design. How's it going?");
         expect(lines[1]).toMatch(/let them answer/i);
         expect(text).toContain("I'm a web designer right down the road in Monroe");
-        expect(text).toContain("Quick reason I'm calling: when people compare three or four plumbing companies online, they almost always call the one that looks the most trustworthy. That's what I build.");
-        expect(text).toMatch(/That's what I build\. Let's grab 15 minutes so I can walk you through what a homepage could look like for [^.]+\. Does \w+ or \w+ morning work best for you\?$/);
+        expect(text).toContain("Good, yeah. The reason I'm reaching out is I'm a web designer right down the road in Monroe. I found that when people compare three or four plumbing companies online, they almost always call the one that looks the most trustworthy, and that's what gets them the business. That's exactly what I build and what I stand on.");
+        expect(text).toMatch(/I was actually looking to find some time later this week to expand on that some more and show you what a (homepage redesign|new homepage) could look like for y'all\. Does \w+ or \w+ work best for you\?$/);
         expect(text).not.toMatch(/\b(Can|May|Could) I\b|Would you be open|do you have a (minute|second)/i);
         expect(text).not.toMatch(/Google|ChatGPT|Gemini|AI search|rank/);
         expect(text).not.toMatch(/30 seconds|can I take|would you be open|bad time|is that okay|if that's alright/i);
@@ -109,7 +108,7 @@ describe("scripts", () => {
         .join("\n");
     for (const id of ["followup", "cold"] as const) {
       expect(text(id)).toContain(
-        "Let's grab 15 minutes so I can walk you through what a homepage could look like for Harvey's Plumbing. Does tomorrow or Wednesday morning work best for you?",
+        "show you what a homepage redesign could look like for y'all. Does tomorrow or Wednesday work best for you?",
       );
     }
   });
@@ -130,9 +129,14 @@ describe("scripts", () => {
       expect(missing).toEqual([]);
     }
     const named = buildScript("followup", prospect({ ownerName: "Harvey Smith" }), wed);
-    expect(named[2].kind === "say" && named[2].segs.map((s) => s.text).join("")).toBe(
-      "Good to hear. I'm a web designer right down the road in Monroe, and I sent you an email last week. Quick reason I'm calling: when people compare three or four plumbing companies online, they almost always call the one that looks the most trustworthy. That's what I build. Let's grab 15 minutes so I can walk you through what a homepage could look like for Harvey's Plumbing. Does Monday or Tuesday morning work best for you?",
+    expect(named[3].kind === "say" && named[3].segs.map((s) => s.text).join("")).toBe(
+      "I sent you an email last week, and I was actually looking to find some time early next week to expand on that some more and show you what a homepage redesign could look like for y'all. Does Monday or Tuesday work best for you?",
     );
+    const cold = buildScript("cold", prospect(), wed);
+    expect(cold[3].kind === "say" && cold[3].segs.map((s) => s.text).join("")).toMatch(/^I know I caught you out of the blue\. I was actually looking/);
+    // "later this week", "early next week", or straddling a weekend
+    expect(scriptVars(prospect(), new Date(2026, 10, 30, 9)).soon).toBe("later this week");
+    expect(scriptVars(prospect(), new Date(2026, 11, 3, 9)).soon).toBe("in the next couple of days");
     // Researched and not-yet-researched prospects both fill completely (each line only shows when its condition holds)
     const researched = prospect({
       research: {

@@ -32,36 +32,42 @@ export const DEFAULT_SCRIPTS: ScriptDef[] = [
     category: "call",
     order: 1,
     title: "Script 1 · Follow-up call",
-    note: "Greet them, let them answer, then who, why, what. Identical to the cold call except the line about what you already sent them. Assume the meeting: tell them the next step and give them two mornings to pick from. Never \"Can I\", \"Would you be open\" or \"Do you have a minute\".",
+    note: "Greet them, let them answer, then who, why, what. Identical to the cold call except the line about what you already sent them. Assume the meeting: tell them the next step and give them two days to pick from. Never \"Can I\", \"Would you be open\" or \"Do you have a minute\".",
     body: `Hey, {greeting}, it's Chris from Beyond Belief Web Design. How's it going?
 
 (Stop and let them answer. Don't start the pitch until they do.)
 
-Good to hear. I'm a web designer right down the road in Monroe, and I sent you {sentNote} {since}. Quick reason I'm calling: when people compare three or four {trade} online, they almost always call the one that looks the most trustworthy. That's what I build. Let's grab 15 minutes so I can walk you through what a homepage could look like for {businessShort}. Does {day1} or {day2} morning work best for you?`,
+Good, yeah. The reason I'm reaching out is I'm a web designer right down the road in Monroe. I found that when people compare three or four {trade} online, they almost always call the one that looks the most trustworthy, and that's what gets them the business. That's exactly what I build and what I stand on.
+
+I sent you {sentNote} {since}, and I was actually looking to find some time {soon} to expand on that some more and show you what {newHomepage} could look like for y'all. Does {day1} or {day2} work best for you?`,
   },
   {
     key: "call.cold",
     category: "call",
     order: 2,
     title: "Script 2 · Cold call",
-    note: "Greet them, let them answer, then who, why, what. Identical to the follow-up except it doesn't mention an earlier message. Assume the meeting: tell them the next step and give them two mornings to pick from. Never \"Can I\", \"Would you be open\" or \"Do you have a minute\".",
+    note: "Greet them, let them answer, then who, why, what. Identical to the follow-up except it doesn't mention an earlier message. Assume the meeting: tell them the next step and give them two days to pick from. Never \"Can I\", \"Would you be open\" or \"Do you have a minute\".",
     body: `Hey, {greeting}, it's Chris from Beyond Belief Web Design. How's it going?
 
 (Stop and let them answer. Don't start the pitch until they do.)
 
-Good to hear. I'm a web designer right down the road in Monroe. Quick reason I'm calling: when people compare three or four {trade} online, they almost always call the one that looks the most trustworthy. That's what I build. Let's grab 15 minutes so I can walk you through what a homepage could look like for {businessShort}. Does {day1} or {day2} morning work best for you?`,
+Good, yeah. The reason I'm reaching out is I'm a web designer right down the road in Monroe. I found that when people compare three or four {trade} online, they almost always call the one that looks the most trustworthy, and that's what gets them the business. That's exactly what I build and what I stand on.
+
+I know I caught you out of the blue. I was actually looking to find some time {soon} to expand on that some more and show you what {newHomepage} could look like for y'all. Does {day1} or {day2} work best for you?`,
   },
   {
     key: "call.quick",
     category: "call",
     order: 2.5,
     title: "Script 3 · Quick pitch",
-    note: "For when they sound busy or mid-job. Same greeting, a shorter pitch, then stop talking.",
+    note: "Now the same opener as the cold call.",
     body: `Hey, {greeting}, it's Chris from Beyond Belief Web Design. How's it going?
 
 (Stop and let them answer. Don't start the pitch until they do.)
 
-Good to hear. I'm a local web designer {monroeShort}. I build sites that make businesses look like the obvious pick when people are comparing {trade}. Let's grab 15 minutes so I can show you an idea for {businessShort}. Does {day1} or {day2} work best?`,
+Good, yeah. The reason I'm reaching out is I'm a web designer right down the road in Monroe. I found that when people compare three or four {trade} online, they almost always call the one that looks the most trustworthy, and that's what gets them the business. That's exactly what I build and what I stand on.
+
+I know I caught you out of the blue. I was actually looking to find some time {soon} to expand on that some more and show you what {newHomepage} could look like for y'all. Does {day1} or {day2} work best for you?`,
   },
   {
     key: "call.frontdesk",
@@ -398,10 +404,10 @@ They see the homepage before committing to anything.
 
 THE FRAMEWORK: GREETING, THEN WHO, WHY, WHAT
 "Hey, good morning, it's Chris from Beyond Belief Web Design. How's it going?" Then stop and let them answer.
-"Good to hear. I'm a web designer right down the road in Monroe. Quick reason I'm calling: when people compare three or four roofers online, they almost always call the one that looks the most trustworthy. That's what I build. Let's grab 15 minutes so I can walk you through what a homepage could look like for McToolman. Does Monday or Tuesday morning work best for you?"
-Follow-ups add one line after the intro: "and I sent you an email last week." That's the only difference between the two scripts.
+"Good, yeah. The reason I'm reaching out is I'm a web designer right down the road in Monroe. I found that when people compare three or four roofers online, they almost always call the one that looks the most trustworthy, and that's what gets them the business. That's exactly what I build and what I stand on.
+I know I caught you out of the blue. I was actually looking to find some time later this week to expand on that some more and show you what a homepage redesign could look like for y'all. Does tomorrow or Wednesday work best for you?"
+Follow-ups swap "I know I caught you out of the blue" for "I sent you an email last week, and I was actually looking..." That's the only difference between the two scripts.
 Then stop talking. Whatever they say next is an objection: use the board.
-Busy or mid-job: Script 3. "I'm a local web designer here in Monroe. I build sites that make businesses look like the obvious pick when people are comparing roofers. Let's grab 15 minutes so I can show you an idea for McToolman. Does Monday or Tuesday work best?"
 Be assumptive everywhere, on calls, emails and Facebook: never ask permission. No "Can I", "Would you be open", "Do you have a minute" or "Is this a bad time". Tell them the next step ("Let's grab 15 minutes") and give them two days to pick from. Let them be the one to decline.
 
 THE ABAB CADENCE
