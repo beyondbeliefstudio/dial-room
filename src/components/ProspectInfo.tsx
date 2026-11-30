@@ -188,6 +188,7 @@ type Research = {
   issues: { title: string; detail: string; say: string }[];
   competitors: { name: string; website?: string; town?: string; note?: string }[];
   competitorError?: string;
+  competitorSource?: "maps" | "web";
 };
 
 const SCORE_LABELS = [
@@ -243,7 +244,9 @@ export function ResearchPanel({ p }: { p: Doc<"prospects"> }) {
       )}
       {r && r.competitors.length > 0 && (
         <div className="research-block">
-          <span className="research-sub">Competitors to name</span>
+          <span className="research-sub">
+            Competitors to name{r.competitorSource === "maps" && <span className="muted"> · from Google Maps</span>}
+          </span>
           <ul>
             {r.competitors.map((c) => (
               <li key={c.name}>

@@ -1,5 +1,6 @@
 // Prospect research: what's hurting their current site (Google's Lighthouse test via the
-// PageSpeed Insights API) and 3 to 5 local competitors (Claude with web search).
+// PageSpeed Insights API) and 3 to 5 local competitors (Google Maps via the Places API, with a
+// small Claude web search as the fallback).
 // Answers "What's wrong with my website, and why do I need a new one?" on the call.
 import { ConvexError, v } from "convex/values";
 import { internal } from "./_generated/api";
@@ -18,6 +19,7 @@ export type Research = {
   issues: SiteIssue[];
   competitors: Competitor[];
   competitorError?: string;
+  competitorSource?: "maps" | "web";
 };
 
 const FRESH_FOR = 30 * 86400000; // research older than this is redone when you ask for the call list
@@ -108,10 +110,22 @@ export const run = internalAction({
     }
 
     // 2. Local competitors
+    // Google Maps first: free for the first 1,000 a month, then about 3.5 cents. Claude's web search
+    // (a few cents) only when Maps isn't set up or finds nothing.
+    let mapsError = "";
     try {
-      out.competitors = await findCompetitors(p);
+      out.competitors = await mapsCompetitors(p);
+      if (out.competitors.length) out.competitorSource = "maps";
     } catch (err) {
-      out.competitorError = err instanceof Error ? err.message : String(err);
+      mapsError = err instanceof Error ? err.message : String(err);
+    }
+    if (!out.competitors.length) {
+      try {
+        out.competitors = await findCompetitors(p);
+        out.competitorSource = "web";
+      } catch (err) {
+        out.competitorError = [mapsError, err instanceof Error ? err.message : String(err)].filter(Boolean).join(" Web search: ");
+      }
     }
 
     if (problems.length) out.error = problems.join(" ");
@@ -269,7 +283,67 @@ export function pickIssues(audits: Record<string, Audit>, scores: { performance?
     .slice(0, 3);
 }
 
-// ---------- Competitors (Claude with web search) ----------
+// ---------- Competitors (Google Maps, Places API Text Search) ----------
+
+type Place = {
+  displayName?: { text?: string };
+  formattedAddress?: string;
+  websiteUri?: string;
+  rating?: number;
+  userRatingCount?: number;
+  businessStatus?: string;
+};
+
+/** The companies Google Maps shows for "{trade} near {town}": the ones a homeowner actually compares. */
+async function mapsCompetitors(p: Doc<"prospects">): Promise<Competitor[]> {
+  const key = process.env.GOOGLE_PLACES_API_KEY || process.env.PAGESPEED_API_KEY;
+  if (!key) throw new Error("Add GOOGLE_PLACES_API_KEY in Convex to find competitors on Google Maps.");
+  const state = SC_COUNTIES.includes(p.county) ? "SC" : "NC";
+  const where = p.town?.trim() || p.county.replace(/ County$/, "");
+  const res = await fetch("https://places.googleapis.com/v1/places:searchText", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "X-Goog-Api-Key": key,
+      "X-Goog-FieldMask": "places.displayName,places.formattedAddress,places.websiteUri,places.rating,places.userRatingCount,places.businessStatus",
+    },
+    body: JSON.stringify({ textQuery: `${p.industry} company near ${where}, ${state}`, pageSize: 15, regionCode: "US" }),
+  });
+  if (!res.ok) {
+    const body = (await res.text()).slice(0, 240);
+    if (res.status === 403) throw new Error(`Google Maps search isn't turned on for this key. Enable "Places API (New)" in Google Cloud (it needs billing on, but the first 1,000 a month are free). ${body}`);
+    throw new Error(`Google Maps search failed (${res.status}): ${body}`);
+  }
+  const json = (await res.json()) as { places?: Place[] };
+  const myDomain = domainOf(p.website);
+  const list = (json.places ?? [])
+    .filter((pl) => pl.displayName?.text && (!pl.businessStatus || pl.businessStatus === "OPERATIONAL"))
+    .filter((pl) => !myDomain || domainOf(pl.websiteUri ?? "") !== myDomain)
+    .filter((pl) => !/angi|homeadvisor|home depot|lowe's|yelp/i.test(pl.displayName!.text!))
+    // Who people compare: has a site, lots of reviews, good rating
+    .sort((a, b) => Number(!!b.websiteUri) - Number(!!a.websiteUri) || (b.userRatingCount ?? 0) - (a.userRatingCount ?? 0))
+    .map((pl) => ({
+      name: pl.displayName!.text!.replace(/,?\s+(LLC|Inc\.?|Co\.?|Corp\.?)$/i, ""),
+      website: pl.websiteUri ? domainOf(pl.websiteUri) : undefined,
+      town: townOf(pl.formattedAddress),
+      note: pl.rating ? `${pl.rating.toFixed(1)} stars from ${pl.userRatingCount ?? 0} Google reviews` : undefined,
+    }));
+  return clean(list, p.business);
+}
+
+function domainOf(url: string): string {
+  const u = url.trim().toLowerCase();
+  if (!u || /^no website/.test(u)) return "";
+  return u.replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[/?#]/)[0];
+}
+
+/** "123 Main St, Waxhaw, NC 28173, USA" -> "Waxhaw" */
+function townOf(address?: string): string | undefined {
+  const parts = (address ?? "").split(",").map((x) => x.trim());
+  return parts.length >= 3 ? parts[parts.length - 3] : undefined;
+}
+
+// ---------- Competitors fallback (Claude with web search) ----------
 
 const COMPETITOR_TOOL = {
   name: "save_competitors",
@@ -315,14 +389,15 @@ async function findCompetitors(p: Doc<"prospects">): Promise<Competitor[]> {
       method: "POST",
       headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
       body: JSON.stringify({
-        model: "claude-sonnet-5-5",
-        max_tokens: 4000,
+        // Haiku and two searches keep this to a few cents; every search result is billed as input tokens
+        model: "claude-haiku-5-5",
+        max_tokens: 1500,
         system: "You research local service businesses for a web designer. Be accurate and brief. Finish by calling save_competitors exactly once.",
         tools: [
           {
             type: "web_search_20250305",
             name: "web_search",
-            max_uses: 5,
+            max_uses: 2,
             user_location: { type: "approximate", city: p.town, region: state, country: "US", timezone: "America/New_York" },
           },
           COMPETITOR_TOOL,
