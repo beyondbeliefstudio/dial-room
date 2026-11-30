@@ -60,9 +60,8 @@ describe("scripts", () => {
     const opener = buildScript("cold", prospect(), new Date(2026, 10, 23, 9))
       .map((l) => ("segs" in l ? l.segs.map((s) => s.text).join("") : l.text))
       .join("\n");
-    expect(opener).toContain("Hey [Name], this is Chris calling from Beyond Belief Web Design, how's it going?");
-    expect(opener).toContain("Good! I'm reaching out because I'm a web designer right here in Monroe that works with local businesses like yours across the Charlotte area.");
-    expect(opener).toContain(`when someone's comparing three or four ${v.trade} online`);
+    expect(opener).toContain("Hey [Name], it's Chris, web designer right down the road in Monroe.");
+    expect(opener).toContain(`when people compare three or four ${v.trade} online`);
   });
 
   test("the follow-up and cold scripts are identical except the line about what you sent", () => {
@@ -73,21 +72,20 @@ describe("scripts", () => {
       const follow = say("followup", p);
       const cold = say("cold", p);
       expect(follow.length).toBe(cold.length);
-      const diff = follow.filter((line, i) => line !== cold[i]);
-      expect(diff).toEqual([follow[2]]);
-      expect(follow[2]).toBe(cold[2].replace("Good! ", `Good! I sent you an email ${scriptVars(p, at).since}. `));
+      const intro = "web designer right down the road in Monroe. ";
+      expect(follow.join("\n")).toBe(cold.join("\n").replace(intro, `${intro}I sent you an email ${scriptVars(p, at).since}. `));
     }
   });
 
-  test("call openers: who, why, what in about 20 seconds, design-first, two mornings, no permission asks", () => {
+  test("call openers: who, why, what in one breath, two mornings, no rankings or 30-second asks", () => {
     for (const id of ["cold", "followup"] as const) {
       for (const p of [prospect(), prospect({ website: "", builtWith: "No website" })]) {
         const text = buildScript(id, p, new Date(2026, 10, 23, 9))
           .map((l) => ("segs" in l ? l.segs.map((s) => s.text).join("") : l.text))
           .join("\n");
-        expect(text).toContain("I'm a web designer right here in Monroe");
-        expect(text).toContain("And when someone's comparing three or four plumbing companies online, they almost always call the one that looks the most trustworthy. That's what I fix. I design a custom site that makes you the obvious pick, and then I handle all of it, so you never have to touch it again.");
-        expect(text).toMatch(/Fifteen minutes, nothing to prep\. Does \w+ or \w+ morning work better\?$/);
+        expect(text).toContain("it's Chris, web designer right down the road in Monroe.");
+        expect(text).toContain("Quick reason I'm calling: when people compare three or four plumbing companies online, they almost always call the one that looks the most trustworthy. That's what I build.");
+        expect(text).toMatch(/Can I grab 15 minutes \w+ or \w+ morning to show you what that could look like for [^?]+\?$/);
         expect(text).not.toMatch(/Google|ChatGPT|Gemini|AI search|rank/);
         expect(text).not.toMatch(/30 seconds|can I take|would you be open|bad time|is that okay|if that's alright/i);
       }
@@ -106,7 +104,7 @@ describe("scripts", () => {
         .join("\n");
     for (const id of ["followup", "cold"] as const) {
       expect(text(id)).toContain(
-        "I'd love to show you what that could look like for Harvey's Plumbing. Fifteen minutes, nothing to prep. Does tomorrow or Wednesday morning work better?",
+        "Can I grab 15 minutes tomorrow or Wednesday morning to show you what that could look like for Harvey's Plumbing?",
       );
     }
   });
@@ -129,7 +127,7 @@ describe("scripts", () => {
     }
     const named = buildScript("followup", prospect({ ownerName: "Harvey Smith" }), wed);
     expect(named[0].kind === "say" && named[0].segs.map((s) => s.text).join("")).toBe(
-      "Hey Harvey, this is Chris calling from Beyond Belief Web Design, how's it going?",
+      "Hey Harvey, it's Chris, web designer right down the road in Monroe. I sent you an email last week. Quick reason I'm calling: when people compare three or four plumbing companies online, they almost always call the one that looks the most trustworthy. That's what I build. Can I grab 15 minutes Monday or Tuesday morning to show you what that could look like for Harvey's Plumbing?",
     );
     for (const o of OBJECTIONS) {
       for (const t of [o.body, o.body2 ?? "", o.note ?? ""]) expect(fill(t, v).some((s) => s.missing)).toBe(false);

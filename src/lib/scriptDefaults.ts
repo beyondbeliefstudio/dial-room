@@ -32,38 +32,16 @@ export const DEFAULT_SCRIPTS: ScriptDef[] = [
     category: "call",
     order: 1,
     title: "Script 1 · Follow-up call",
-    note: "Identical to the cold call except one line: what you already sent them. Greeting, who, the problem and what you fix, then two mornings.",
-    body: `Hey {name}, this is Chris calling from Beyond Belief Web Design, how's it going?
-
-(Downward inflection. Wait for their answer.)
-
-Good! I sent you {sentNote} {since}. I'm reaching out because I'm a web designer {monroe} that works with local businesses like yours across the Charlotte area.
-
-{if:site} Most local businesses I talk to have a website that's either outdated or a pain to keep up with. And when someone's comparing three or four {trade} online, they almost always call the one that looks the most trustworthy. That's what I fix. I design a custom site that makes you the obvious pick, and then I handle all of it, so you never have to touch it again.
-{if:!site} Most local businesses I talk to either don't have a website yet, or have one that's a pain to keep up with. And when someone's comparing three or four {trade} online, they almost always call the one that looks the most trustworthy. That's what I fix. I design a custom site that makes you the obvious pick, and then I handle all of it, so you never have to touch it again.
-
-(Pause a beat. Let it land.)
-
-I'd love to show you what that could look like for {businessShort}. Fifteen minutes, nothing to prep. Does {day1} or {day2} morning work better?`,
+    note: "One breath: who, why, what. Identical to the cold call except the line about what you already sent them.",
+    body: `Hey {name}, it's Chris, web designer right down the road in Monroe. I sent you {sentNote} {since}. Quick reason I'm calling: when people compare three or four {trade} online, they almost always call the one that looks the most trustworthy. That's what I build. Can I grab 15 minutes {day1} or {day2} morning to show you what that could look like for {businessShort}?`,
   },
   {
     key: "call.cold",
     category: "call",
     order: 2,
     title: "Script 2 · Cold call",
-    note: "Identical to the follow-up except it doesn't mention an earlier message. Greeting, who, the problem and what you fix, then two mornings.",
-    body: `Hey {name}, this is Chris calling from Beyond Belief Web Design, how's it going?
-
-(Downward inflection. Wait for their answer.)
-
-Good! I'm reaching out because I'm a web designer {monroe} that works with local businesses like yours across the Charlotte area.
-
-{if:site} Most local businesses I talk to have a website that's either outdated or a pain to keep up with. And when someone's comparing three or four {trade} online, they almost always call the one that looks the most trustworthy. That's what I fix. I design a custom site that makes you the obvious pick, and then I handle all of it, so you never have to touch it again.
-{if:!site} Most local businesses I talk to either don't have a website yet, or have one that's a pain to keep up with. And when someone's comparing three or four {trade} online, they almost always call the one that looks the most trustworthy. That's what I fix. I design a custom site that makes you the obvious pick, and then I handle all of it, so you never have to touch it again.
-
-(Pause a beat. Let it land.)
-
-I'd love to show you what that could look like for {businessShort}. Fifteen minutes, nothing to prep. Does {day1} or {day2} morning work better?`,
+    note: "One breath: who, why, what. Identical to the follow-up except it doesn't mention an earlier message.",
+    body: `Hey {name}, it's Chris, web designer right down the road in Monroe. Quick reason I'm calling: when people compare three or four {trade} online, they almost always call the one that looks the most trustworthy. That's what I build. Can I grab 15 minutes {day1} or {day2} morning to show you what that could look like for {businessShort}?`,
   },
   {
     key: "call.quick",
@@ -397,11 +375,10 @@ A personal partnership: they deal with you directly, not an account manager or a
 They know the site needs work but don't have the time: that's the point, you handle all of it.
 They see the homepage before committing to anything.
 
-THE FRAMEWORK: WHO, WHY, WHAT (about 30 seconds, every call)
-Greeting: "Hey [Name], this is Chris calling from Beyond Belief Web Design, how's it going?" Wait for their answer.
-Who: "Good! I'm reaching out because I'm a web designer right here in Monroe that works with local businesses like yours across the Charlotte area." Follow-ups add one line first: "I sent you an email last week." That's the only difference between the two scripts.
-Why: "Most local businesses I talk to have a website that's either outdated or a pain to keep up with. And when someone's comparing three or four roofers online, they almost always call the one that looks the most trustworthy. That's what I fix. I design a custom site that makes you the obvious pick, and then I handle all of it, so you never have to touch it again." Then pause.
-What: two specific mornings. "I'd love to show you what that could look like for McToolman. Fifteen minutes, nothing to prep. Does Monday or Tuesday morning work better?"
+THE FRAMEWORK: WHO, WHY, WHAT (one breath, about 15 seconds)
+"Hey [Name], it's Chris, web designer right down the road in Monroe. Quick reason I'm calling: when people compare three or four roofers online, they almost always call the one that looks the most trustworthy. That's what I build. Can I grab 15 minutes Monday or Tuesday morning to show you what that could look like for McToolman?"
+Follow-ups add one line after the intro: "I sent you an email last week." That's the only difference between the two scripts.
+Then stop talking. Whatever they say next is an objection: use the board.
 Busy or mid-job: Script 3, one breath. "Chris, local web designer here in Monroe. I build sites that make businesses look like the obvious pick when people are comparing roofers. Can I grab 15 minutes Monday or Tuesday to show you an idea for McToolman?"
 Never ask for 30 seconds or whether it's a bad time. Always name two days, and let them decline.
 
