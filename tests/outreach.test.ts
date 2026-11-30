@@ -32,9 +32,9 @@ describe("message text", () => {
     expect(noSite).toContain("I noticed you don't have a website yet");
     expect(noSite).toContain("when people compare you against the other HVAC companies around you, those calls are going to them");
     expect(facebookMessage(list[2], now)).toContain("Quick reason I'm reaching out: when people compare three or four roofers online");
-    expect(facebookMessage(list[2], now)).toMatch(/Can I grab 15 minutes \w+day or \w+day morning/);
+    expect(facebookMessage(list[2], now)).toMatch(/Let's grab 15 minutes so I can show you what that could look like\. Does \w+day or \w+day morning work best\?/);
     expect(facebookMessage(list[4], now)).toContain("here in Monroe");
-    expect(facebookFollowUp(list[2], undefined, now)).toMatch(/Does \w+day or \w+day morning work for 15 minutes\?$/);
+    expect(facebookFollowUp(list[2], undefined, now)).toMatch(/Let's grab 15 minutes so I can show you what I'd do for [^.]+\. Does \w+day or \w+day morning work best\?$/);
     for (const x of list) expect(facebookMessage(x, now)).not.toMatch(/[—–]|https?:/);
   });
 
@@ -48,7 +48,7 @@ describe("message text", () => {
     expect(d.body).toMatch(/^Good morning Harvey,/);
     expect(d.body).toContain("I'm Chris, a web designer right here in Monroe.");
     expect(d.body).toContain("Quick reason I'm reaching out: when people compare three or four plumbing companies online, they almost always call the one that looks the most trustworthy. That's what I build.");
-    expect(d.body).toMatch(/Can I grab 15 minutes \w+day or \w+day morning to show you what a homepage redesign could look like for Harvey's Plumbing\?/);
+    expect(d.body).toContain("Let's grab 15 minutes so I can show you what a homepage redesign could look like for Harvey's Plumbing. Does Tuesday or Wednesday morning work best for you?");
     expect(d.body).not.toMatch(/\bwe\b|\bwe're\b|\bour\b|studio|agency/i);
     expect(d.body).toContain("P.S.");
     expect(d.body).not.toContain("I also sent you");
@@ -70,9 +70,9 @@ describe("message text", () => {
     const b = p({ website: "", builtWith: "No website", sheetStatus: "Email F1 sent" });
     expect(emailFollowUp(a, 1, undefined, now)).toContain("you're up against the other plumbing companies around you. Whoever looks the most established usually gets the call.");
     expect(emailFollowUp(a, 1, undefined, now)).toContain("It's just me");
-    expect(emailFollowUp(b, 1, undefined, now)).toMatch(/Does \w+day or \w+day morning work for 15 minutes\? I'll show you what a homepage could look like for /);
-    expect(emailFollowUp(a, 2, undefined, now)).toBe("Hi Harvey,\n\nPlease let me know your thoughts on this when you have a moment.\n\nThanks,\nChris Nervegna\nBeyond Belief Web Design\n(980) 290-7034\n5107 Whisper Ridge Lane, Monroe, NC 28110");
-    expect(emailFollowUp(a, 3, undefined, now)).toContain("or would January be better?");
+    expect(emailFollowUp(b, 1, undefined, now)).toMatch(/Let's grab 15 minutes and I'll show you what a homepage could look like for [^.]+\. Does \w+day or \w+day morning work best\?/);
+    expect(emailFollowUp(a, 2, undefined, now).replace(a.business, "Harvey's Plumbing")).toBe("Hi Harvey,\n\nBumping this up for you. Let's grab 15 minutes so I can show you what I'd do for Harvey's Plumbing. Does Tuesday or Wednesday morning work best?\n\nThanks,\nChris Nervegna\nBeyond Belief Web Design\n(980) 290-7034\n5107 Whisper Ridge Lane, Monroe, NC 28110");
+    expect(emailFollowUp(a, 3, undefined, now)).toContain("Let's either grab 15 minutes Tuesday or Wednesday, or I'll circle back in January. Which works better for you?");
     for (const step of [1, 2, 3] as const) expect(emailFollowUp(b, step, undefined, now)).not.toMatch(/[—–]/);
 
     expect(nextMondayWords(new Date(2026, 10, 20, 9))).toBe("November 23");

@@ -89,7 +89,8 @@ describe("scripts", () => {
         expect(lines[1]).toMatch(/let them answer/i);
         expect(text).toContain("I'm a web designer right down the road in Monroe");
         expect(text).toContain("Quick reason I'm calling: when people compare three or four plumbing companies online, they almost always call the one that looks the most trustworthy. That's what I build.");
-        expect(text).toMatch(/Can I grab 15 minutes \w+ or \w+ morning to show you what that could look like for [^?]+\?$/);
+        expect(text).toMatch(/That's what I build\. Let's grab 15 minutes so I can walk you through what a homepage could look like for [^.]+\. Does \w+ or \w+ morning work best for you\?$/);
+        expect(text).not.toMatch(/\b(Can|May|Could) I\b|Would you be open|do you have a (minute|second)/i);
         expect(text).not.toMatch(/Google|ChatGPT|Gemini|AI search|rank/);
         expect(text).not.toMatch(/30 seconds|can I take|would you be open|bad time|is that okay|if that's alright/i);
       }
@@ -108,7 +109,7 @@ describe("scripts", () => {
         .join("\n");
     for (const id of ["followup", "cold"] as const) {
       expect(text(id)).toContain(
-        "Can I grab 15 minutes tomorrow or Wednesday morning to show you what that could look like for Harvey's Plumbing?",
+        "Let's grab 15 minutes so I can walk you through what a homepage could look like for Harvey's Plumbing. Does tomorrow or Wednesday morning work best for you?",
       );
     }
   });
@@ -130,7 +131,7 @@ describe("scripts", () => {
     }
     const named = buildScript("followup", prospect({ ownerName: "Harvey Smith" }), wed);
     expect(named[2].kind === "say" && named[2].segs.map((s) => s.text).join("")).toBe(
-      "Good to hear. I'm a web designer right down the road in Monroe, and I sent you an email last week. Quick reason I'm calling: when people compare three or four plumbing companies online, they almost always call the one that looks the most trustworthy. That's what I build. Can I grab 15 minutes Monday or Tuesday morning to show you what that could look like for Harvey's Plumbing?",
+      "Good to hear. I'm a web designer right down the road in Monroe, and I sent you an email last week. Quick reason I'm calling: when people compare three or four plumbing companies online, they almost always call the one that looks the most trustworthy. That's what I build. Let's grab 15 minutes so I can walk you through what a homepage could look like for Harvey's Plumbing. Does Monday or Tuesday morning work best for you?",
     );
     // Researched and not-yet-researched prospects both fill completely (each line only shows when its condition holds)
     const researched = prospect({

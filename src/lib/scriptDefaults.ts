@@ -32,24 +32,24 @@ export const DEFAULT_SCRIPTS: ScriptDef[] = [
     category: "call",
     order: 1,
     title: "Script 1 · Follow-up call",
-    note: "Greet them, let them answer, then who, why, what. Identical to the cold call except the line about what you already sent them. Assume the meeting: no asking for permission or a minute of their time.",
+    note: "Greet them, let them answer, then who, why, what. Identical to the cold call except the line about what you already sent them. Assume the meeting: tell them the next step and give them two mornings to pick from. Never \"Can I\", \"Would you be open\" or \"Do you have a minute\".",
     body: `Hey, {greeting}, it's Chris from Beyond Belief Web Design. How's it going?
 
 (Stop and let them answer. Don't start the pitch until they do.)
 
-Good to hear. I'm a web designer right down the road in Monroe, and I sent you {sentNote} {since}. Quick reason I'm calling: when people compare three or four {trade} online, they almost always call the one that looks the most trustworthy. That's what I build. Can I grab 15 minutes {day1} or {day2} morning to show you what that could look like for {businessShort}?`,
+Good to hear. I'm a web designer right down the road in Monroe, and I sent you {sentNote} {since}. Quick reason I'm calling: when people compare three or four {trade} online, they almost always call the one that looks the most trustworthy. That's what I build. Let's grab 15 minutes so I can walk you through what a homepage could look like for {businessShort}. Does {day1} or {day2} morning work best for you?`,
   },
   {
     key: "call.cold",
     category: "call",
     order: 2,
     title: "Script 2 · Cold call",
-    note: "Greet them, let them answer, then who, why, what. Identical to the follow-up except it doesn't mention an earlier message. Assume the meeting: no asking for permission or a minute of their time.",
+    note: "Greet them, let them answer, then who, why, what. Identical to the follow-up except it doesn't mention an earlier message. Assume the meeting: tell them the next step and give them two mornings to pick from. Never \"Can I\", \"Would you be open\" or \"Do you have a minute\".",
     body: `Hey, {greeting}, it's Chris from Beyond Belief Web Design. How's it going?
 
 (Stop and let them answer. Don't start the pitch until they do.)
 
-Good to hear. I'm a web designer right down the road in Monroe. Quick reason I'm calling: when people compare three or four {trade} online, they almost always call the one that looks the most trustworthy. That's what I build. Can I grab 15 minutes {day1} or {day2} morning to show you what that could look like for {businessShort}?`,
+Good to hear. I'm a web designer right down the road in Monroe. Quick reason I'm calling: when people compare three or four {trade} online, they almost always call the one that looks the most trustworthy. That's what I build. Let's grab 15 minutes so I can walk you through what a homepage could look like for {businessShort}. Does {day1} or {day2} morning work best for you?`,
   },
   {
     key: "call.quick",
@@ -61,7 +61,7 @@ Good to hear. I'm a web designer right down the road in Monroe. Quick reason I'm
 
 (Stop and let them answer. Don't start the pitch until they do.)
 
-Good to hear. I'm a local web designer {monroeShort}. I build sites that make businesses look like the obvious pick when people are comparing {trade}. Can I grab 15 minutes {day1} or {day2} to show you an idea for {businessShort}?`,
+Good to hear. I'm a local web designer {monroeShort}. I build sites that make businesses look like the obvious pick when people are comparing {trade}. Let's grab 15 minutes so I can show you an idea for {businessShort}. Does {day1} or {day2} work best?`,
   },
   {
     key: "call.frontdesk",
@@ -70,7 +70,7 @@ Good to hear. I'm a local web designer {monroeShort}. I build sites that make bu
     title: "Front desk",
     body: `Hey, this is Chris with Beyond Belief Web Design. Is {owner} around?
 
-[What's it regarding?] I'm a local web designer {monroeShort}. I've got some ideas for {newHomepage} for {business} and wanted to set up a quick call to show them. Are you the one who handles the website, or is that them?
+[What's it regarding?] I'm a local web designer {monroeShort}. I've got some ideas for {newHomepage} for {business} and I'm setting up a quick call to show them. Are you the one who handles the website, or is that them?
 
 [Owner's not in] No problem. When's usually the best time to catch them?
 
@@ -81,7 +81,7 @@ Good to hear. I'm a local web designer {monroeShort}. I build sites that make bu
     category: "call",
     order: 4,
     title: "Voicemail",
-    body: `Hey {name}, it's Chris with Beyond Belief Web Design {monroeShort}. I've got some ideas for {newHomepage} for {business}, to help you stand out against your competitors and bring in more business. I'd love to show you on a quick 15-minute call. You can reach me at 980-290-7034. Again, that's Chris, 980-290-7034. Talk soon.
+    body: `Hey {name}, it's Chris with Beyond Belief Web Design {monroeShort}. I've got some ideas for {newHomepage} for {business}, to help you stand out against your competitors and bring in more business. Let's grab 15 minutes {day1} or {day2} so I can walk you through it. Call me back at 980-290-7034. Again, that's Chris, 980-290-7034. Talk soon.
 
 (Under 20 seconds. Say the number slowly both times.)`,
   },
@@ -120,8 +120,8 @@ Perfect, that helps a lot. I'll work that in and talk to you {when}.
     short: "Who is this?",
     order: -1,
     title: "Who is this?",
-    body: `{if:contacted} It's Chris, local web designer {monroeShort}. I sent you {sentNote} {since}. I build sites that make local businesses look like the obvious pick when people are comparing {trade}. I'd love to show you what that could look like for {businessShort}. What's your calendar like {day1} or {day2}?
-{if:!contacted} It's Chris, with Beyond Belief Web Design, a local web designer {monroeShort}. I build sites that make local businesses look like the obvious pick when people are comparing {trade}. I'd love to show you what that could look like for {businessShort}. What's your calendar like {day1} or {day2}?`,
+    body: `{if:contacted} It's Chris, local web designer {monroeShort}. I sent you {sentNote} {since}. I build sites that make local businesses look like the obvious pick when people are comparing {trade}. Let's grab 15 minutes so I can show you what that could look like for {businessShort}. What's your calendar like {day1} or {day2}?
+{if:!contacted} It's Chris, with Beyond Belief Web Design, a local web designer {monroeShort}. I build sites that make local businesses look like the obvious pick when people are comparing {trade}. Let's grab 15 minutes so I can show you what that could look like for {businessShort}. What's your calendar like {day1} or {day2}?`,
     body2: "Totally fair question. I found {business} on Google, and I only reach out to a handful of local businesses I think I can actually help. I'm not trying to sell you anything over the phone. I was more looking to set 15 minutes aside to show you {homepage}, and how it could bring in more business and help you stand out against your competitors. What's your calendar like {day1} or {day2}?",
     note: "Usually they just didn't catch your name, so they're not annoyed. Say it slower and warmer than the first time, run Who, Why, What again in short, and end on the calendar. No apologizing, no asking for 30 seconds. If they ask how you got their number, it's the ACE side: you found them on Google.",
   },
@@ -220,7 +220,7 @@ Perfect, that helps a lot. I'll work that in and talk to you {when}.
     order: 6,
     title: "Not interested",
     body: "Totally fair, I did call out of the blue. I'm not asking you to buy or sign up for anything. It's really just 15 minutes to show you {homepage}. No money and no commitment on your end, and if you don't like it, we shake hands and move on. What's your calendar like {day1} or {day2}?",
-    body2: "Fair enough. Is that more \"not interested in a new website, period,\" or more \"not right now\"? I only ask because those are pretty different. If it's just not a priority, I'll leave you alone. If it's timing, I'm happy to check back when it makes more sense.",
+    body2: "Fair enough. Is that more \"not interested in a new website, period,\" or more \"not right now\"? I only ask because those are pretty different. If it's just not a priority, I'll leave you alone. If it's timing, I'll check back when it makes more sense.",
   },
 
   {
@@ -283,7 +283,7 @@ Quick reason I'm reaching out: when people compare three or four {trade} online,
 {if:site} I pulled up your site next to {rivals}, and I've got a few ideas to make {businessShort} the obvious pick.
 {if:!site} I noticed you don't have a website yet, so when people compare you against {rivals}, those calls are going to them.
 
-Can I grab 15 minutes {day1Name} or {day2Name} morning to show you what that could look like? Happy to swing by with my laptop too if that's easier.`,
+Let's grab 15 minutes so I can show you what that could look like. Does {day1Name} or {day2Name} morning work best? I can swing by with my laptop too if that's easier.`,
   },
   {
     key: "facebook.followup",
@@ -291,7 +291,7 @@ Can I grab 15 minutes {day1Name} or {day2Name} morning to show you what that cou
     order: 2,
     title: "Follow-up",
     note: "For prospects with no email. Goes out the day after your call attempt, in the same Messenger conversation.",
-    body: "Hey, just bumping this in case it got buried. I'd still love to show you what I'd do for {businessShort}. Does {day1Name} or {day2Name} morning work for 15 minutes?",
+    body: "Hey, just bumping this in case it got buried. Let's grab 15 minutes so I can show you what I'd do for {businessShort}. Does {day1Name} or {day2Name} morning work best?",
   },
 
   // ---------- Email ----------
@@ -316,7 +316,7 @@ Quick reason I'm reaching out: when people compare three or four {trade} online,
 {if:plainsite} I pulled up {businessShort} next to {rivals}, and I've got a few ideas to make you the obvious pick.
 {if:!site} I noticed {businessShort} doesn't have a website yet, so when people compare you against {rivals}, those calls are going to them.
 
-Can I grab 15 minutes {day1Name} or {day2Name} morning to show you {homepage}? Happy to come by in person too, since I'm local.
+Let's grab 15 minutes so I can show you {homepage}. Does {day1Name} or {day2Name} morning work best for you? I can come by in person too, since I'm local.
 
 Thanks,
 {sig}
@@ -336,7 +336,7 @@ Quick follow-up. When someone in {town} searches for a {tradeOne}, you're up aga
 
 Looking like that one is exactly what I build. It's just me, so you'd be working directly with the person designing your site, and I handle every edit and update after launch so you never have to touch it.
 
-Does {day1Name} or {day2Name} morning work for 15 minutes? I'll show you {homepage}.
+Let's grab 15 minutes and I'll show you {homepage}. Does {day1Name} or {day2Name} morning work best?
 
 Thanks,
 {sig}`,
@@ -346,11 +346,11 @@ Thanks,
     category: "email",
     order: 3,
     title: "Follow-up 2 · Direct request",
-    note: "Connor's Follow-up 2, word for word. The day after your second call attempt, in the same thread. Short on purpose, no new pitch.",
+    note: "The day after your second call attempt, in the same thread. Short on purpose: no new pitch, just the two mornings again.",
     body: `{if:name} Hi {name},
 {if:!name} Hi,
 
-Please let me know your thoughts on this when you have a moment.
+Bumping this up for you. Let's grab 15 minutes so I can show you what I'd do for {businessShort}. Does {day1Name} or {day2Name} morning work best?
 
 Thanks,
 {sig}`,
@@ -360,11 +360,11 @@ Thanks,
     category: "email",
     order: 4,
     title: "Follow-up 3 · Close the loop",
-    note: "Connor's Follow-up 3, word for word. The day after your third call attempt, in the same thread. Last email. No guilt, no fake deadline.",
+    note: "The day after your third call attempt, in the same thread. Last email: two mornings or a set month to circle back. No guilt, no fake deadline.",
     body: `{if:name} Hi {name},
 {if:!name} Hi,
 
-I'm planning the next couple of weeks and wanted to close the loop either way. Does a brief introduction make sense now, or would {laterMonth} be better?
+I'm planning the next couple of weeks and wanted to close the loop. Let's either grab 15 minutes {day1Name} or {day2Name}, or I'll circle back in {laterMonth}. Which works better for you?
 
 Thanks,
 {sig}`,
@@ -396,12 +396,13 @@ A personal partnership: they deal with you directly, not an account manager or a
 They know the site needs work but don't have the time: that's the point, you handle all of it.
 They see the homepage before committing to anything.
 
-THE FRAMEWORK: WHO, WHY, WHAT (one breath, about 15 seconds)
-"Hey [Name], it's Chris, web designer right down the road in Monroe. Quick reason I'm calling: when people compare three or four roofers online, they almost always call the one that looks the most trustworthy. That's what I build. Can I grab 15 minutes Monday or Tuesday morning to show you what that could look like for McToolman?"
-Follow-ups add one line after the intro: "I sent you an email last week." That's the only difference between the two scripts.
+THE FRAMEWORK: GREETING, THEN WHO, WHY, WHAT
+"Hey, good morning, it's Chris from Beyond Belief Web Design. How's it going?" Then stop and let them answer.
+"Good to hear. I'm a web designer right down the road in Monroe. Quick reason I'm calling: when people compare three or four roofers online, they almost always call the one that looks the most trustworthy. That's what I build. Let's grab 15 minutes so I can walk you through what a homepage could look like for McToolman. Does Monday or Tuesday morning work best for you?"
+Follow-ups add one line after the intro: "and I sent you an email last week." That's the only difference between the two scripts.
 Then stop talking. Whatever they say next is an objection: use the board.
-Busy or mid-job: Script 3, one breath. "Chris, local web designer here in Monroe. I build sites that make businesses look like the obvious pick when people are comparing roofers. Can I grab 15 minutes Monday or Tuesday to show you an idea for McToolman?"
-Never ask for 30 seconds or whether it's a bad time. Always name two days, and let them decline.
+Busy or mid-job: Script 3. "I'm a local web designer here in Monroe. I build sites that make businesses look like the obvious pick when people are comparing roofers. Let's grab 15 minutes so I can show you an idea for McToolman. Does Monday or Tuesday work best?"
+Be assumptive everywhere, on calls, emails and Facebook: never ask permission. No "Can I", "Would you be open", "Do you have a minute" or "Is this a bad time". Tell them the next step ("Let's grab 15 minutes") and give them two days to pick from. Let them be the one to decline.
 
 THE ABAB CADENCE
 Every prospect alternates writing and calling, one business day apart:
@@ -436,7 +437,7 @@ After a yes: reply fast, build the homepage, and send an invite with an agenda.`
 1. A walkthrough of {newHomepage} for {business}
 {if:site} 2. How it helps you stand out in {area} and bring in more calls and quote requests
 {if:!site} 2. What a site built around your brand would do for your calls
-3. Whether it makes sense to keep talking. No pressure either way.
+3. Next steps, once you've seen it
 
 Chris Nervegna
 Beyond Belief Web Design
