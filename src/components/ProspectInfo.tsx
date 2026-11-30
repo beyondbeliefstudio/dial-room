@@ -4,6 +4,7 @@ import * as recorder from "../lib/recorder";
 import { api } from "../../convex/_generated/api";
 import type { Doc } from "../../convex/_generated/dataModel";
 import { useKey } from "../session";
+import { hasVoiceHelper, openVoice } from "../lib/voice";
 import { emails, facebookSearchUrl, gmailThreadUrl, googleMapsUrl, googleVoiceUrl, phoneDigits, prettyUrl, toUrl } from "../lib/links";
 import { fmtDateTime, fmtTime, relative } from "../lib/dates";
 import { STATUS_LABEL } from "../lib/labels";
@@ -30,7 +31,16 @@ export function PhoneBlock({ p }: { p: Doc<"prospects"> }) {
         {p.phone}
       </a>
       <div className="row gap wrap">
-        <a className="btn btn-primary" href={googleVoiceUrl(p.phone)} target="dialroom-voice" rel="noopener" onClick={() => recorder.startCall()}>
+        <a className="btn btn-primary" href={googleVoiceUrl(p.phone)} target="dialroom-voice" rel="noopener"
+          onClick={(e) => {
+            recorder.startCall();
+            // With the helper extension, dial in the Google Voice tab that's already open
+            if (hasVoiceHelper()) {
+              e.preventDefault();
+              openVoice(googleVoiceUrl(p.phone));
+            }
+          }}
+        >
           Call in Google Voice <kbd>G</kbd>
         </a>
         <button className="btn btn-ghost" onClick={copy}>

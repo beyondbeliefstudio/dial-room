@@ -89,3 +89,18 @@ Callbacks that are due come first. After that: homepage concept built, then alre
 - `npm run mock` previews the UI with sample data and no backend.
 - `npm test` runs the backend tests (in-memory Convex) and the script and parser tests.
 - Thanksgiving and other holidays are skipped when the scripts and booking screen suggest days. The list is at the top of `src/lib/dates.ts`.
+
+## Google Voice helper (one tab for every call)
+
+Browsers won't let a website reuse a Google Voice tab, so every Call click opened a new one. The small
+extension in `extension/` fixes that: Call dials in the Google Voice tab you already have open and brings
+it forward, and only opens a tab when none is open. It only runs on dial-room.netlify.app and localhost,
+and only touches voice.google.com tabs.
+
+Install once in Brave (or Chrome):
+
+1. Go to `brave://extensions` and turn on **Developer mode** (top right).
+2. Click **Load unpacked** and pick the `extension` folder in this repo.
+3. Reload Dial Room.
+
+After pulling changes to the extension, click the reload arrow on its card in `brave://extensions`.

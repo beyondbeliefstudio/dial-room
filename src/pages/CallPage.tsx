@@ -22,6 +22,8 @@ import BookModal, { type MeetingDraft } from "../components/BookModal";
 import Confetti from "../components/Confetti";
 import { relative } from "../lib/dates";
 import { googleVoiceUrl } from "../lib/links";
+import { useStableQuery } from "../lib/useStableQuery";
+import { hasVoiceHelper, openVoice, VOICE_HOME } from "../lib/voice";
 import { History, NoteBox, PhoneBlock, ProspectFacts, ProspectLinks, ResearchPanel } from "../components/ProspectInfo";
 import { freeNotes } from "../lib/timeline";
 import * as recorder from "../lib/recorder";
@@ -90,8 +92,9 @@ export default function CallPage({
     }
   }, [filters]);
 
-  const facets = useQuery(api.prospects.facets, { key });
-  const queue = useQuery(api.queue.next, {
+  const facets = useStableQuery(api.prospects.facets, { key });
+  // Held while the minute clock or filters change, so the call screen never flashes back to "Loading"
+  const queue = useStableQuery(api.queue.next, {
     key,
     now,
     county: filters.county || undefined,
@@ -99,12 +102,12 @@ export default function CallPage({
     includeLower: filters.includeLower,
     conceptOnly: filters.conceptOnly,
     excludeIds: skipped,
-  });
+  }, "queue");
   // Working through today's call list: the next one you haven't called or skipped yet
   const listId = callList ? (callList.ids.find((id) => !callList.done.includes(id)) ?? null) : null;
   const focusId = pinned ?? listId;
-  const pinnedDoc = useQuery(api.prospects.get, focusId ? { key, id: focusId } : "skip");
-  const pinnedHistory = useQuery(api.calls.forProspect, focusId ? { key, prospectId: focusId } : "skip");
+  const pinnedDoc = useStableQuery(api.prospects.get, focusId ? { key, id: focusId } : "skip", focusId);
+  const pinnedHistory = useStableQuery(api.calls.forProspect, focusId ? { key, prospectId: focusId } : "skip", focusId);
 
   const current: Doc<"prospects"> | null | undefined = focusId ? pinnedDoc : queue?.current;
   const history = (focusId ? pinnedHistory : queue?.history) ?? [];
@@ -116,7 +119,6 @@ export default function CallPage({
   const [scriptPick, setScriptPick] = useState<ScriptId | "auto">("auto");
   const [panel, setPanel] = useState<Panel>("script");
   const [openObj, setOpenObj] = useState<number | null>(null); // the rebuttal showing in place of the script
-  const startResearch = useMutation(api.research.start);
   const [modal, setModal] = useState<null | { kind: "callback"; outcome: "front_desk" | "callback" | "not_now" } | { kind: "book" }>(null);
   const [toast, setToast] = useState<null | { text: string; callId: Id<"calls"> | null; good?: boolean }>(null);
   const [burst, setBurst] = useState(0);
@@ -132,8 +134,6 @@ export default function CallPage({
       setScriptPick("auto");
       setPanel("script");
       setOpenObj(null);
-      // No research yet: start it so the "What's wrong?" answer has issues and competitors to name
-      if (!current.research) startResearch({ key, id: current._id }).catch(() => {});
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current?._id]);
@@ -280,7 +280,7 @@ export default function CallPage({
         g: () => {
           if (!current) return;
           recorder.startCall();
-          window.open(googleVoiceUrl(current.phone), "dialroom-voice");
+          openVoice(googleVoiceUrl(current.phone));
         },
         // Number keys open an objection's rebuttal from anywhere on the call screen
         ...Object.fromEntries(
@@ -802,7 +802,17 @@ function RecordBar() {
             )}
           </span>
           <div className="row gap">
-            <a className="btn btn-small btn-ghost" href="https://voice.google.com/u/0/calls" target="dialroom-voice" rel="noopener">
+            <a
+              className="btn btn-small btn-ghost"
+              href={VOICE_HOME}
+              target="dialroom-voice"
+              rel="noopener"
+              onClick={(e) => {
+                if (!hasVoiceHelper()) return;
+                e.preventDefault();
+                openVoice(VOICE_HOME, { focusOnly: true });
+              }}
+            >
               Open Google Voice
             </a>
             <button className={`btn btn-small ${missed ? "btn-primary" : ""}`} onClick={start}>

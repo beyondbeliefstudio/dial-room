@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Dial Room: one Google Voice tab",
+  "version": "1.0.0",
+  "description": "When you click Call in Dial Room, dials in the Google Voice tab you already have open instead of opening a new one.",
+  "host_permissions": ["https://voice.google.com/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://dial-room.netlify.app/*", "http://localhost/*"],
+      "js": ["dialroom.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

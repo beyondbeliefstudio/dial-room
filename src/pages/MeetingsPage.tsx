@@ -9,6 +9,7 @@ import { useLibrary } from "../library";
 import { MEETING_STATUS_LABEL } from "../lib/labels";
 import ScriptView from "../components/ScriptView";
 import { googleVoiceUrl } from "../lib/links";
+import { hasVoiceHelper, openVoice } from "../lib/voice";
 
 type MeetingRow = Doc<"meetings"> & { prospect: Doc<"prospects"> | null };
 
@@ -144,7 +145,13 @@ function MeetingCard({ m }: { m: MeetingRow }) {
             <>
               <ScriptView lines={prepCallLines(p, whenWords === "tomorrow" ? "tomorrow" : `${whenWords} at ${fmtTime(m.startsAt)}`, lib)} />
               <div className="row gap">
-                <a className="btn btn-primary btn-small" href={googleVoiceUrl(p.phone)} target="dialroom-voice" rel="noopener">
+                <a className="btn btn-primary btn-small" href={googleVoiceUrl(p.phone)} target="dialroom-voice" rel="noopener"
+                  onClick={(e) => {
+                    if (!hasVoiceHelper()) return;
+                    e.preventDefault();
+                    openVoice(googleVoiceUrl(p.phone));
+                  }}
+                >
                   Call {p.phone}
                 </a>
                 <button className="btn btn-small" onClick={() => set({ prepCallDone: true })}>
