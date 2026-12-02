@@ -32,42 +32,53 @@ export const DEFAULT_SCRIPTS: ScriptDef[] = [
     category: "call",
     order: 1,
     title: "Script 1 · Follow-up call",
-    note: "Greet them, let them answer, then who, why, what. Identical to the cold call except the line about what you already sent them. Assume the meeting: tell them the next step and give them two days to pick from. Never \"Can I\", \"Would you be open\" or \"Do you have a minute\".",
+    note: `Same as the cold call plus one line: you already emailed them. About 25 seconds. If the time doesn't work, go right to the backup.`,
     body: `Hey, {greeting}, it's Chris from Beyond Belief Web Design. How's it going?
 
 (Stop and let them answer. Don't start the pitch until they do.)
 
-Good, yeah. The reason I'm reaching out is I'm a web designer right down the road in Monroe. I found that when people compare three or four {trade} online, they almost always call the one that looks the most trustworthy, and that's what gets them the business. That's exactly what I build and what I stand on.
+Good. I'll be honest, you've probably had three calls today promising you page one on Google. I'm not that guy. I actually sent you {sentNote} {since}.
 
-I sent you {sentNote} {since}, and I was actually looking to find some time {soon} to expand on that some more and show you what {newHomepage} could look like for y'all. Does {day1} or {day2} work best for you?`,
+I'm Chris, I live right here in Monroe, and I've been building websites for over ten years, long before AI showed up.
+
+I've got a few ideas for y'all. Let me put together a homepage concept, and we can hop on a quick call to walk through it, no strings. Does {day1} at 8 am work for you?
+
+[Can't do that time] No problem. How about {day2} at 8?`,
   },
   {
     key: "call.cold",
     category: "call",
     order: 2,
     title: "Script 2 · Cold call",
-    note: "Greet them, let them answer, then who, why, what. Identical to the follow-up except it doesn't mention an earlier message. Assume the meeting: tell them the next step and give them two days to pick from. Never \"Can I\", \"Would you be open\" or \"Do you have a minute\".",
+    note: `About 25 seconds. Greet them, let them answer, then straight talk: who you're not, who you are, and one specific time. Keep it flat and quick, don't pause for a laugh. If the time doesn't work, go right to the backup so they're picking a time, not deciding whether to meet.`,
     body: `Hey, {greeting}, it's Chris from Beyond Belief Web Design. How's it going?
 
 (Stop and let them answer. Don't start the pitch until they do.)
 
-Good, yeah. The reason I'm reaching out is I'm a web designer right down the road in Monroe. I found that when people compare three or four {trade} online, they almost always call the one that looks the most trustworthy, and that's what gets them the business. That's exactly what I build and what I stand on.
+Good. I'll be honest, you've probably had three calls today promising you page one on Google. I'm not that guy.
 
-I know I caught you out of the blue. I was actually looking to find some time {soon} to expand on that some more and show you what {newHomepage} could look like for y'all. Does {day1} or {day2} work best for you?`,
+I'm Chris, I live right here in Monroe, and I've been building websites for over ten years, long before AI showed up.
+
+I've got a few ideas for y'all. Let me put together a homepage concept, and we can hop on a quick call to walk through it, no strings. Does {day1} at 8 am work for you?
+
+[Can't do that time] No problem. How about {day2} at 8?`,
   },
   {
     key: "call.quick",
     category: "call",
     order: 2.5,
-    title: "Script 3 · Quick pitch",
-    note: "Now the same opener as the cold call.",
+    title: `Neighborly version`,
+    note: `The softer, drop-in-at-the-office version. Use it when the straight-talk opener doesn't fit the person you get.`,
     body: `Hey, {greeting}, it's Chris from Beyond Belief Web Design. How's it going?
 
 (Stop and let them answer. Don't start the pitch until they do.)
 
-Good, yeah. The reason I'm reaching out is I'm a web designer right down the road in Monroe. I found that when people compare three or four {trade} online, they almost always call the one that looks the most trustworthy, and that's what gets them the business. That's exactly what I build and what I stand on.
+Doing good, thanks. I'll be quick, I know you're probably in the middle of something.
 
-I know I caught you out of the blue. I was actually looking to find some time {soon} to expand on that some more and show you what {newHomepage} could look like for y'all. Does {day1} or {day2} work best for you?`,
+{if:site} I'm Chris, I do websites for local businesses right here in Monroe. I was looking at your site the other day, and honestly, it makes y'all look smaller and less established than you are, especially next to the other {trade} around here. I jotted down a few ideas, and I'd love to put together a homepage concept to show you what I have in mind. No prep work on your end, and no strings attached.
+{if:!site} I'm Chris, I do websites for local businesses right here in Monroe. I was looking y'all up the other day and noticed you don't have a website, so when people compare you to the other {trade} around here, they only see your competitors. I jotted down a few ideas, and I'd love to put together a homepage concept to show you what I have in mind. No prep work on your end, and no strings attached.
+
+I can swing by with my laptop wherever you are, or we can hop on a quick call. It only takes 15 minutes. Does {day1} or {day2} work best for you?`,
   },
   {
     key: "call.frontdesk",
@@ -115,10 +126,20 @@ Perfect, that helps a lot. I'll work that in and talk to you {when}.
     short: "Go-to response",
     order: -2,
     title: "Go-to for any pushback",
-    body: `{if:issues} Totally fair. Real quick though: when I looked at {businessShort}, I found a few technical things hurting your site and your ranking, like {issues}, and I'll gladly walk you through all of it when we meet. But mainly, I want to make sure you're the obvious choice and the most trustworthy pick when customers compare you against {rivals}. What's your calendar like {day1} or {day2}?
-{if:!issues} Totally fair. Real quick though, one thing that jumped out when I looked at {businessShort}: {angle}. I'll gladly walk you through the rest when we meet. But mainly, I want to make sure you're the obvious choice and the most trustworthy pick when customers compare you against {rivals}. What's your calendar like {day1} or {day2}?`,
+    body: `Totally fair, and I appreciate you being straight with me. Most owners I call say the same thing. But real quick, do you know how many calls your site brought in last month? Most don't, and that's the problem. Next to {rivals}, it's a brochure, and they look like the safer call. Let me put a homepage concept together and show you. 15 minutes, no strings. Does {day1} at 8 work?`,
     body2: "Totally fair. When you pull up your site next to your competitors', which one would you call first? The reason I ask is that's really the test. Most people call whoever looks the most established and trustworthy, and that's exactly what I'd show you on the homepage.",
-    note: "Your first answer to almost anything: not interested, already have a site, too busy, just send it. Rattle off the issues, name the competitors, ask for the day. If they push back a second time, tap the specific objection.",
+    note: `Your first answer to almost anything: not interested, already have a site, too busy, just send it. Acknowledge first, every time. If they push back a second time, tap the specific objection.`,
+  },
+  {
+    key: "objection.brochure",
+    category: "objection",
+    short: "Brochure",
+    order: -1.5,
+    title: "Brochure, not a lead machine",
+    note: `The core message. Use it anytime: ask the question, let them say "I don't know," then land it.`,
+    body: `Quick question: how many people looked at your website last month? How many called you from it?
+(Let them answer. Most won't know.)
+Yeah, most owners I talk to have no idea, which honestly drives me a little crazy. That's not a website, that's an online brochure. The sites I build track every call button tap, every form, every visitor, so you know exactly what it's bringing in. Let me show you what that looks like. Does {day1} at 8 work?`,
   },
   {
     key: "objection.who-is-this",
@@ -126,10 +147,10 @@ Perfect, that helps a lot. I'll work that in and talk to you {when}.
     short: "Who is this?",
     order: -1,
     title: "Who is this?",
-    body: `{if:contacted} It's Chris, local web designer {monroeShort}. I sent you {sentNote} {since}. I build sites that make local businesses look like the obvious pick when people are comparing {trade}. Let's grab 15 minutes so I can show you what that could look like for {businessShort}. What's your calendar like {day1} or {day2}?
-{if:!contacted} It's Chris, with Beyond Belief Web Design, a local web designer {monroeShort}. I build sites that make local businesses look like the obvious pick when people are comparing {trade}. Let's grab 15 minutes so I can show you what that could look like for {businessShort}. What's your calendar like {day1} or {day2}?`,
-    body2: "Totally fair question. I found {business} on Google, and I only reach out to a handful of local businesses I think I can actually help. I'm not trying to sell you anything over the phone. I was more looking to set 15 minutes aside to show you {homepage}, and how it could bring in more business and help you stand out against your competitors. What's your calendar like {day1} or {day2}?",
-    note: "Usually they just didn't catch your name, so they're not annoyed. Say it slower and warmer than the first time, run Who, Why, What again in short, and end on the calendar. No apologizing, no asking for 30 seconds. If they ask how you got their number, it's the ACE side: you found them on Google.",
+    body: `{if:contacted} Fair, you don't know me yet. It's Chris, I'm a web designer here in Monroe, and I sent you {sentNote} {since}. Not selling SEO, not overseas, just a local guy with a few ideas for your site. Let me show you, 15 minutes. Does {day1} at 8 work?
+{if:!contacted} Fair, you don't know me yet. It's Chris, I'm a web designer here in Monroe. Not selling SEO, not overseas, just a local guy with a few ideas for your site. Let me show you, 15 minutes. Does {day1} at 8 work?`,
+    body2: "Fair question. I found {business} on Google, and I only call a handful of local businesses I think I can actually help. I'm not selling you anything over the phone. I just want 15 minutes to show you {homepage}. Does {day1} at 8 work?",
+    note: `Usually they just didn't catch your name. Say it slower and warmer than the first time.`,
   },
   {
     key: "objection.bad-time",
@@ -137,19 +158,19 @@ Perfect, that helps a lot. I'll work that in and talk to you {when}.
     short: "Bad time",
     order: 0,
     title: "Bad time / I'm on a job",
-    body: "No problem at all, sounds like I caught you in the middle of something. I'll get out of your hair. When's better for a quick 2-minute call, end of the day today or first thing tomorrow morning?",
+    body: `I hear you, sounds like I caught you mid-job. I won't keep you. When's better for a quick call back, end of the day today or first thing tomorrow?`,
     body2: "Totally. Is earlier or later in the day usually better for you? I just want to catch you when you're not up on a roof or under a sink.",
-    note: "Don't pitch. Get a specific time, repeat it back (\"Perfect, I'll call you at 4:30\"), then hit Call back (C) and set it.",
+    note: `Don't pitch. Get a specific time, repeat it back ("Perfect, I'll call you at 4:30"), then hit Call back (C) and set it. If they're just busy in general, use Slammed instead.`,
   },
   {
     key: "objection.calls-all-time",
     category: "objection",
-    short: "Get calls a lot",
+    short: "Calls all day",
     order: 0.5,
     title: "We get these calls all the time / Is this a sales call?",
-    body: "I bet you do, and most of them are from out of state or overseas. I'm actually {monroe}. I'm not asking you to sign up for anything, I just want to show you {homepage}. If you'd rather not do it over the phone, I can bring my laptop by your shop or wherever you'll be {day1} morning and show you in person. What's your calendar like {day1} or {day2}?",
+    body: `I believe it. I'd be sick of them too, and honestly, I'd hang up on most of them. The difference is I'm in Monroe, not a call center. You can actually shake my hand, and I'm not promising you page one. Let me show you a concept, 15 minutes, no strings. Does {day1} at 8 work?`,
     body2: "Totally fair. Are most of those calls trying to get you to buy a package right there on the phone? The reason I ask is that's not what this is. I just want to show you what I'd do with your homepage. No money, no commitment, and if you don't like it, we shake hands and move on. I'm local, and I like working with the people I build for directly, not through an account manager.",
-    note: "Lean on being local. Offer to come by in person when they're close enough to drive to; for far counties, keep it to a screen share.",
+    note: `Lean on being local. Offer to come by in person when they're close enough to drive to.`,
   },
   {
     key: "objection.whats-wrong",
@@ -157,10 +178,10 @@ Perfect, that helps a lot. I'll work that in and talk to you {when}.
     short: "What's wrong?",
     order: 0.7,
     title: "What's wrong with my website? / Name one thing",
-    body: `{if:issues} Fair question. I could give you a list of technical things hurting your site and your ranking, like {issues}, and I'll gladly walk you through all of it when we meet. But mainly, I want to make sure you're the obvious choice and the most trustworthy pick when customers compare you against {rivals}. What's your calendar like {day1} or {day2}?
-{if:!issues} Fair question. One thing that jumped out when I looked: {angle}. I'll gladly walk you through the rest when we meet. But mainly, I want to make sure you're the obvious choice and the most trustworthy pick when customers compare you against {rivals}. What's your calendar like {day1} or {day2}?`,
+    body: `{if:issues} Fair question, and you should ask it. Honestly, {issues}, for starters. But the bigger thing is, when someone pulls you up next to {rivals}, you're not the obvious pick, and you should be. I'll show you exactly what I mean. Does {day1} at 8 work?
+{if:!issues} Fair question, and you should ask it. Honestly, one thing that jumped out: {angle}. But the bigger thing is, when someone pulls you up next to {rivals}, you're not the obvious pick, and you should be. I'll show you exactly what I mean. Does {day1} at 8 work?`,
     body2: "Totally fair. When you pull up your site next to your competitors', which one would you call first? The reason I ask is that's really the test. Most people call whoever looks the most established and trustworthy, and that's exactly what I'd show you on the homepage.",
-    note: "The highlighted parts come from the Research box on the left. Rattle off the issues quickly, then name the competitors: that's what shows you did your homework. Don't explain the technical stuff on the phone, save it for the meeting.",
+    note: `The highlighted parts come from the Research box. Rattle off the issues quickly, then name the competitors. Save the technical explanation for the meeting.`,
   },
   {
     key: "objection.send",
@@ -168,26 +189,38 @@ Perfect, that helps a lot. I'll work that in and talk to you {when}.
     short: "Just send it",
     order: 1,
     title: "Just send it over",
-    body: "Yeah, I can definitely do that. The reason I'd rather show you live is the homepage is only half of it. The other half is why it's designed the way it is, and that doesn't really come across in an email. It's 15 minutes. What's your calendar like {day1} or {day2}?",
+    body: `I can do that, and I get it, it's easier than a meeting. Honestly though, an email from me lands in the same pile as all the others. It's 15 minutes, and you'll actually see it instead of skimming it. Does {day1} at 8 work, or is {day2} better?`,
     body2: "Totally, I'll send it. Quick question so I send the right thing: when you look at it, what would make it worth a conversation for you? More calls, looking more professional, something else? The reason I ask is most owners care about one of those a lot more than the other, and I'd rather focus the homepage on the parts that matter to you than send something generic.",
-    note: "If they insist, send a couple of sites you've built, then: \"If those land, let's grab 15 minutes on {day2} so I can show you what yours could look like.\"",
+    note: `If they insist, send a couple of sites you've built, then follow up: "If those land, let's grab 15 minutes {day2} at 8."`,
   },
   {
     key: "objection.have-site",
     category: "objection",
     short: "Have a site",
     order: 2,
-    title: "Already have a site / a guy",
-    body: "Got it, that makes sense. This wouldn't be about ripping anything out today. It's really just showing you a different take on your homepage, so you've got something to compare against. What's your calendar like {day1} or {day2}?",
+    title: "We already have a website",
+    note: `Ask the question and stop. Let them say "I don't know."`,
+    body: `Totally, and it sounds like it's been doing the job for you. I'm not saying tear it down. Quick question though: how many people called you from it last month?
+(Pause. Let them answer.)
+Right, most people don't know, and that's the gap. Right now it's a brochure. The sites I build show you every call, form and visitor, so you grow on purpose instead of guessing. Let me show you what that looks like. Does {day1} at 8 work?`,
     body2: "Got it. Is the site bringing in the kind of calls you want right now, or is it more of an online business card? The reason I ask is a lot of sites I see show up fine, but they look like every other {tradeOne} out there, so people don't have a reason to pick them. That usually comes down to the design and how the homepage is laid out. If yours is already doing that, I'll tell you.",
+  },
+  {
+    key: "objection.have-guy",
+    category: "objection",
+    short: "Have a guy",
+    order: 2.5,
+    title: "We already have a guy",
+    note: `Never knock their guy. A second opinion and a free concept is the whole ask.`,
+    body: `That's great, and I'm not trying to step on anybody's toes. Keep him. Quick question though: does he tell you how many calls the site brought in last month? If he does, great. If not, a second opinion is worth 15 minutes, and you walk away with a free concept either way. Does {day1} at 8 work?`,
   },
   {
     key: "objection.referrals",
     category: "objection",
-    short: "Word of mouth",
+    short: "Don't need one",
     order: 3,
-    title: "Word of mouth",
-    body: "That makes sense, and honestly that's the best kind of business. This wouldn't be about replacing that. A lot of referrals look you up before they call, so it's really just showing you a homepage that backs up what people are saying about you. What's your calendar like {day1} or {day2}?",
+    title: "We don't need a website / It's all word of mouth",
+    body: `That makes sense. If word of mouth is keeping you busy, you're doing something right. Here's the thing though: most referrals still Google you before they call, and right now there's no way to know how many look you up and call someone else. My clients see every call and form that comes from their site. Let me show you. Does {day1} at 8 work?`,
     body2: "Love that. When someone gets your name from a friend, what do you think they do before they call? Google you, check Facebook? The reason I ask is that's usually where the website either seals it or makes them second-guess, and that's a lot of what I'd build the homepage around.",
   },
   {
@@ -196,7 +229,7 @@ Perfect, that helps a lot. I'll work that in and talk to you {when}.
     short: "Slammed",
     order: 4,
     title: "Slammed right now",
-    body: "Totally get it, sounds like business is good. Honestly, that's what I hear from most owners: they know the website needs work, they just don't have the time for it. That's the whole idea, I handle all of it. It's 15 minutes with no prep on your end, before your day starts or after you wrap up. What's your calendar like {day1} or {day2}?",
+    body: `I hear you, and I won't keep you. That's exactly why it's 15 minutes, and why it's at 8, before your day gets going. Does {day1} or {day2} at 8 work better?`,
     body2: "Is it busy right now because of the season, or is that pretty much year-round for you? I only ask because if you've got a slower stretch coming, that's usually the best time to get a new site live so it's already working when things pick back up.",
   },
   {
@@ -205,9 +238,9 @@ Perfect, that helps a lot. I'll work that in and talk to you {when}.
     short: "Plenty of work",
     order: 4.5,
     title: "We're already busy / We have plenty of customers",
-    body: "That's great, sounds like business is good. Quick question though: are the customers you have now the ones you actually want? Like the high-paying jobs, or a lot of smaller jobs filling up your calendar that you'd rather not be doing? If there's a higher-ticket service you'd like to sell more of, that's exactly what I'd build the homepage around. It's 15 minutes, nothing to prep. What's your calendar like {day1} or {day2}?",
+    body: `That's a great problem to have, and congrats, seriously. Here's the thing though: busy now doesn't mean busy in February. A good site makes sure the referrals you've already earned actually call you instead of {rivals}. Let me show you. Does {day1} at 8 work?`,
     body2: "Totally fair. If you could fill next month with one kind of job, what would it be? The reason I ask is most busy owners I talk to don't need more calls, they need better ones, and the homepage can lead with exactly that service so the right customers pick you.",
-    note: "Don't argue that they need more work. Make it about the right work: bigger jobs, better customers, the service they'd rather sell.",
+    note: `Don't argue that they need more work. Make it about keeping the work they've earned.`,
   },
   {
     key: "objection.cost",
@@ -215,9 +248,9 @@ Perfect, that helps a lot. I'll work that in and talk to you {when}.
     short: "What's it cost?",
     order: 5,
     title: "What's it cost / no budget",
-    body: "Got it, makes sense. This wouldn't be a pricing conversation right now. It's a monthly plan with no big upfront cost, and I'll walk you through all of it once you've seen the homepage and know if it's even worth talking numbers. What's your calendar like {day1} or {day2}?",
+    body: `Good question, and you'll get a straight answer. It depends on what you need, and I'm not going to throw a number at you before you've seen anything. That's how the other guys do it. Let me show you the concept first, then we'll talk numbers. Does {day1} at 8 work?`,
     body2: "Totally fair. Roughly what are you paying for the current site right now, between hosting and whoever updates it? The reason I ask is a lot of owners are already paying something every month and not getting much back for it, so sometimes it's less about new budget and more about where that money's going.",
-    note: "Don't quote numbers on a cold call. If they press a second time: \"It starts at $149 a month, and I'll show you exactly what's included.\" Then straight back to the calendar.",
+    note: `Don't quote numbers on a cold call. If they press a second time: "It starts at $149 a month, and I'll show you exactly what's included." Then straight back to the time.`,
   },
   {
     key: "objection.not-interested",
@@ -225,7 +258,7 @@ Perfect, that helps a lot. I'll work that in and talk to you {when}.
     short: "Not interested",
     order: 6,
     title: "Not interested",
-    body: "Totally fair, I did call out of the blue. I'm not asking you to buy or sign up for anything. It's really just 15 minutes to show you {homepage}. No money and no commitment on your end, and if you don't like it, we shake hands and move on. What's your calendar like {day1} or {day2}?",
+    body: `Totally get it. You didn't wake up this morning wanting a new website. Nobody does. What people want is the phone ringing. Most sites around here are brochures, and the owner has no idea if they bring in a single call. Mine track every lead, so you actually know. Let me show you what I'd change. Does {day1} at 8 work?`,
     body2: "Fair enough. Is that more \"not interested in a new website, period,\" or more \"not right now\"? I only ask because those are pretty different. If it's just not a priority, I'll leave you alone. If it's timing, I'll check back when it makes more sense.",
   },
 
@@ -235,7 +268,7 @@ Perfect, that helps a lot. I'll work that in and talk to you {when}.
     short: "Why you?",
     order: 7,
     title: "Why you? / Everyone does websites",
-    body: "Got it, fair question, there are a lot of options. The short version is every site is designed from scratch around your brand, and I handle everything after launch, so you never have to touch it. That's a lot easier to show you than tell you. What's your calendar like {day1} or {day2}?",
+    body: "Got it, fair question, there are a lot of options. The short version is every site is designed from scratch around your brand, and I handle everything after launch, so you never have to touch it. That's a lot easier to show you than tell you. Does {day1} at 8 work?",
     body2: "Totally fair. Have you worked with a web company before? The reason I ask is most owners I talk to got burned somewhere along the way: a big bill up front, a template site, or someone who won't hand over the keys. If I know what went wrong last time, I can tell you straight whether I'm actually any different.",
     note: "Don't list everything here. Hand-coding, no upfront bill, owning everything, one company per county: that's all for the meeting.",
   },
@@ -246,7 +279,7 @@ Perfect, that helps a lot. I'll work that in and talk to you {when}.
     short: "Why AI?",
     order: 8,
     title: "Why does AI matter? / My customers just call me",
-    body: "Got it, makes sense. More and more people are asking ChatGPT or Gemini for a {tradeOne} near them, and those tools pull from your website. This wouldn't be about chasing AI today. It's really just showing you the homepage, and I'll walk you through how it's set up for that when we meet. What's your calendar like {day1} or {day2}?",
+    body: "Got it, makes sense. More and more people are asking ChatGPT or Gemini for a {tradeOne} near them, and those tools pull from your website. This wouldn't be about chasing AI today. It's really just showing you the homepage, and I'll walk you through how it's set up for that when we meet. Does {day1} at 8 work?",
     body2: "Have you ever asked ChatGPT for a {tradeOne} in {town}? The reason I ask is it's a quick way to see if you show up. If you're not in that answer, it's usually because your site and Google listing aren't giving it enough to go on, and that part's very fixable.",
     note: "One sentence about AI, then back to the meeting. The how (hand-coded, fast, clear service and town pages, Google listing, reviews) is for the meeting. Say \"more and more people,\" never \"more than Google.\"",
   },
@@ -256,7 +289,7 @@ Perfect, that helps a lot. I'll work that in and talk to you {when}.
     short: "No video call",
     order: 9,
     title: "Can we just do a phone call? / I don't do video",
-    body: "Totally fine, you don't need to be on camera at all. It's just a link that opens right on your phone, nothing to download. Or since I'm {monroe}, I can bring my laptop by and show you in person, wherever you're going to be. What's your calendar like {day1} or {day2}?",
+    body: "Totally fine, you don't need to be on camera at all. It's just a link that opens right on your phone, nothing to download. Or since I'm {monroe}, I can bring my laptop by and show you in person, wherever you're going to be. Does {day1} at 8 work?",
     body2: "No problem. Would it be easier to look at it on your phone or a computer? I only ask because the homepage is something you really have to see, so I'd rather set it up however's easiest for you.",
     note: "Offer in person when they're close enough to drive to. Otherwise send a Google Meet link and say \"no download, no camera needed.\" If they still push back: \"I'll just call you at that time and text you the link while we're talking.\"",
   },
@@ -267,8 +300,8 @@ Perfect, that helps a lot. I'll work that in and talk to you {when}.
     short: "Google Maps",
     order: 10,
     title: "We get calls from Google Maps / Google listing",
-    body: `{if:rating} That's great, the map listing is where a lot of local calls come from, and your website plays a big part in how that listing ranks. This wouldn't be about changing anything today. It's really just showing you the homepage and how it backs up your listing. What's your calendar like {day1} or {day2}?
-{if:!rating} Got it. When I looked, I couldn't find a Google listing for you, so that's worth a look too. This wouldn't be about changing anything today. It's really just showing you the homepage and where your listing fits in. What's your calendar like {day1} or {day2}?`,
+    body: `{if:rating} That's great, the map listing is where a lot of local calls come from, and your website plays a big part in how that listing ranks. This wouldn't be about changing anything today. It's really just showing you the homepage and how it backs up your listing. Does {day1} at 8 work?
+{if:!rating} Got it. When I looked, I couldn't find a Google listing for you, so that's worth a look too. This wouldn't be about changing anything today. It's really just showing you the homepage and where your listing fits in. Does {day1} at 8 work?`,
     body2: "When someone searches \"{tradeOne} near me\" around {town}, do you know where you land in that top three on the map? The reason I ask is most of the calls go to those three spots, and it usually comes down to a complete profile, steady reviews, and a website that backs it up. If you're already up there, I'll tell you.",
     note: "Check their Google listing before the call. Their rating and review count are on the left. Before the meeting, search their trade and town on Google Maps and screenshot where they land.",
   },
@@ -402,13 +435,17 @@ A personal partnership: they deal with you directly, not an account manager or a
 They know the site needs work but don't have the time: that's the point, you handle all of it.
 They see the homepage before committing to anything.
 
-THE FRAMEWORK: GREETING, THEN WHO, WHY, WHAT
+THE FRAMEWORK: GREETING, THEN STRAIGHT TALK (about 25 seconds)
 "Hey, good morning, it's Chris from Beyond Belief Web Design. How's it going?" Then stop and let them answer.
-"Good, yeah. The reason I'm reaching out is I'm a web designer right down the road in Monroe. I found that when people compare three or four roofers online, they almost always call the one that looks the most trustworthy, and that's what gets them the business. That's exactly what I build and what I stand on.
-I know I caught you out of the blue. I was actually looking to find some time later this week to expand on that some more and show you what a homepage redesign could look like for y'all. Does tomorrow or Wednesday work best for you?"
-Follow-ups swap "I know I caught you out of the blue" for "I sent you an email last week, and I was actually looking..." That's the only difference between the two scripts.
+"Good. I'll be honest, you've probably had three calls today promising you page one on Google. I'm not that guy. I'm Chris, I live right here in Monroe, and I've been building websites for over ten years, long before AI showed up. I've got a few ideas for y'all. Let me put together a homepage concept, and we can hop on a quick call to walk through it, no strings. Does tomorrow at 8 am work for you?"
+Can't do it: "No problem. How about Thursday at 8?" They're picking a time, not deciding whether to meet.
+Follow-ups add one line after "I'm not that guy": "I actually sent you an email last week."
+Keep it flat and quick. Dry humor lands when you don't pause for a laugh.
+
+REBUTTALS: ARA, ACKNOWLEDGE FIRST
+Acknowledge what they said, in their words, before anything else. Reassert one point. Advance back to the time. The core point to keep coming back to: most owners have no idea how many people visit their site or call from it. That's a brochure, not a lead machine. The sites you build track every call, form and visitor.
 Then stop talking. Whatever they say next is an objection: use the board.
-Be assumptive everywhere, on calls, emails and Facebook: never ask permission. No "Can I", "Would you be open", "Do you have a minute" or "Is this a bad time". Tell them the next step ("Let's grab 15 minutes") and give them two days to pick from. Let them be the one to decline.
+Be assumptive everywhere, on calls, emails and Facebook: never ask permission. No "Can I", "Would you be open", "Do you have a minute" or "Is this a bad time". Tell them the next step and give them a specific time, with a backup ready. Let them be the one to decline.
 
 THE ABAB CADENCE
 Every prospect alternates writing and calling, one business day apart:

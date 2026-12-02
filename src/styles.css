@@ -310,16 +310,16 @@ input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--ink); pa
 .rail-head { display: grid; gap: 2px; }
 .rail-head .row { gap: 8px; }
 .rail-title { font-size: 14px; font-weight: 650; }
-.obj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.obj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
 .obj-tile {
   font: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; text-align: left; color: var(--text);
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm);
-  min-height: 42px; padding: 6px 24px 6px 10px; cursor: pointer; display: flex; align-items: center; position: relative;
+  min-height: 38px; padding: 4px 24px 4px 10px; cursor: pointer; display: flex; align-items: center; position: relative;
   transition: border-color .12s, background .12s, transform .08s;
 }
 .obj-tile:hover { border-color: var(--line-2); background: var(--surface-2); }
 .obj-tile:active { transform: scale(.98); }
-.obj-tile.is-goto { grid-column: 1 / -1; min-height: 54px; font-size: 16px; background: var(--lime-soft); border-color: #cfe98f; }
+.obj-tile.is-goto { grid-column: 1 / -1; min-height: 46px; font-size: 16px; background: var(--lime-soft); border-color: #cfe98f; }
 .obj-tile.is-goto:hover { background: var(--lime-mark); border-color: #b9dc63; }
 .obj-tile.is-on, .obj-tile.is-goto.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
 .obj-tile kbd { position: absolute; top: 6px; right: 6px; font-size: 10px; min-width: 0; padding: 0 4px; line-height: 14px; border-bottom-width: 1px; }

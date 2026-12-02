@@ -61,8 +61,8 @@ describe("scripts", () => {
       .map((l) => ("segs" in l ? l.segs.map((s) => s.text).join("") : l.text))
       .join("\n");
     expect(opener).toContain("Hey, good morning, it's Chris from Beyond Belief Web Design. How's it going?");
-    expect(opener).toContain("Good, yeah. The reason I'm reaching out is I'm a web designer right down the road in Monroe.");
-    expect(opener).toContain(`when people compare three or four ${v.trade} online`);
+    expect(opener).toContain("I'm Chris, I live right here in Monroe, and I've been building websites for over ten years");
+    expect(v.trade).toBe("plumbing companies");
   });
 
   test("the follow-up and cold scripts are identical except the line about what you sent", () => {
@@ -73,11 +73,11 @@ describe("scripts", () => {
       const follow = say("followup", p);
       const cold = say("cold", p);
       expect(follow.length).toBe(cold.length);
-      expect(follow.join("\n")).toBe(cold.join("\n").replace("I know I caught you out of the blue. I was", `I sent you an email ${scriptVars(p, at).since}, and I was`));
+      expect(follow.join("\n")).toBe(cold.join("\n").replace("I'm not that guy.", `I'm not that guy. I actually sent you an email ${scriptVars(p, at).since}.`));
     }
   });
 
-  test("call openers: greeting first, pause for them, then who, why, what, two mornings, no permission asks", () => {
+  test("call openers: greeting first, pause for them, straight talk, one specific time with a backup, no permission asks", () => {
     for (const id of ["cold", "followup"] as const) {
       for (const p of [prospect(), prospect({ website: "", builtWith: "No website" })]) {
         const text = buildScript(id, p, new Date(2026, 10, 23, 9))
@@ -86,11 +86,11 @@ describe("scripts", () => {
         const lines = text.split("\n");
         expect(lines[0]).toBe("Hey, good morning, it's Chris from Beyond Belief Web Design. How's it going?");
         expect(lines[1]).toMatch(/let them answer/i);
-        expect(text).toContain("I'm a web designer right down the road in Monroe");
-        expect(text).toContain("Good, yeah. The reason I'm reaching out is I'm a web designer right down the road in Monroe. I found that when people compare three or four plumbing companies online, they almost always call the one that looks the most trustworthy, and that's what gets them the business. That's exactly what I build and what I stand on.");
-        expect(text).toMatch(/I was actually looking to find some time later this week to expand on that some more and show you what a (homepage redesign|new homepage) could look like for y'all\. Does \w+ or \w+ work best for you\?$/);
+        expect(text).toContain("Good. I'll be honest, you've probably had three calls today promising you page one on Google. I'm not that guy.");
+        expect(text).toContain("I'm Chris, I live right here in Monroe, and I've been building websites for over ten years, long before AI showed up.");
+        expect(text).toContain("Let me put together a homepage concept, and we can hop on a quick call to walk through it, no strings. Does tomorrow at 8 am work for you?");
+        expect(lines[lines.length - 1]).toBe("No problem. How about Wednesday at 8?");
         expect(text).not.toMatch(/\b(Can|May|Could) I\b|Would you be open|do you have a (minute|second)/i);
-        expect(text).not.toMatch(/Google|ChatGPT|Gemini|AI search|rank/);
         expect(text).not.toMatch(/30 seconds|can I take|would you be open|bad time|is that okay|if that's alright/i);
       }
     }
@@ -99,7 +99,7 @@ describe("scripts", () => {
   test("no script ever claims the homepage is already built, and every one asks for the walkthrough", () => {
     for (const s of DEFAULT_SCRIPTS.filter((d) => d.category !== "other")) {
       for (const t of [s.body, s.body2 ?? "", s.note ?? ""]) {
-        expect(t).not.toMatch(/already (built|done)|built out|I built|went ahead|put together a (new )?homepage|screen recording|homepage I designed/i);
+        expect(t).not.toMatch(/already (built|done)|built out|I built|went ahead|I(?:'ve| have) put together a (new )?homepage|screen recording|homepage I designed/i);
       }
     }
     const text = (id: "followup" | "cold") =>
@@ -107,9 +107,7 @@ describe("scripts", () => {
         .map((l) => ("segs" in l ? l.segs.map((s) => s.text).join("") : l.text))
         .join("\n");
     for (const id of ["followup", "cold"] as const) {
-      expect(text(id)).toContain(
-        "show you what a homepage redesign could look like for y'all. Does tomorrow or Wednesday work best for you?",
-      );
+      expect(text(id)).toContain("Let me put together a homepage concept, and we can hop on a quick call to walk through it");
     }
   });
 
@@ -129,11 +127,11 @@ describe("scripts", () => {
       expect(missing).toEqual([]);
     }
     const named = buildScript("followup", prospect({ ownerName: "Harvey Smith" }), wed);
-    expect(named[3].kind === "say" && named[3].segs.map((s) => s.text).join("")).toBe(
-      "I sent you an email last week, and I was actually looking to find some time early next week to expand on that some more and show you what a homepage redesign could look like for y'all. Does Monday or Tuesday work best for you?",
+    expect(named[2].kind === "say" && named[2].segs.map((s) => s.text).join("")).toBe(
+      "Good. I'll be honest, you've probably had three calls today promising you page one on Google. I'm not that guy. I actually sent you an email last week.",
     );
     const cold = buildScript("cold", prospect(), wed);
-    expect(cold[3].kind === "say" && cold[3].segs.map((s) => s.text).join("")).toMatch(/^I know I caught you out of the blue\. I was actually looking/);
+    expect(cold[4].kind === "say" && cold[4].segs.map((s) => s.text).join("")).toMatch(/Does Monday at 8 am work for you\?$/);
     // "later this week", "early next week", or straddling a weekend
     expect(scriptVars(prospect(), new Date(2026, 10, 30, 9)).soon).toBe("later this week");
     expect(scriptVars(prospect(), new Date(2026, 11, 3, 9)).soon).toBe("in the next couple of days");
@@ -152,15 +150,17 @@ describe("scripts", () => {
       }
     }
     const wrong = OBJECTIONS.find((o) => o.key === "objection.whats-wrong")!;
-    expect(objectionSegs(wrong.body, researched, wed).map((s) => s.text).join("")).toContain(
-      "like a 34 out of 100 speed score on phones and no meta description, and I'll gladly walk you through all of it when we meet. But mainly, I want to make sure you're the obvious choice and the most trustworthy pick when customers compare you against companies like Kraus Plumbing and Peak Plumbing.",
+    expect(objectionSegs(wrong.body, researched, wed).map((s) => s.text).join("")).toBe(
+      "Fair question, and you should ask it. Honestly, a 34 out of 100 speed score on phones and no meta description, for starters. But the bigger thing is, when someone pulls you up next to companies like Kraus Plumbing and Peak Plumbing, you're not the obvious pick, and you should be. I'll show you exactly what I mean. Does Monday at 8 work?",
     );
-    expect(objectionSegs(wrong.body, prospect(), wed).map((s) => s.text).join("")).toContain("compare you against the other plumbing companies around you.");
-    // The go-to response comes first (key 1) and names the research the same way
+    expect(objectionSegs(wrong.body, prospect(), wed).map((s) => s.text).join("")).toContain("pulls you up next to the other plumbing companies around you, you're not the obvious pick");
+    // The go-to response comes first (key 1), acknowledges first, and names the competitors
     expect(OBJECTIONS[0].key).toBe("objection.goto");
+    expect(OBJECTIONS[1].key).toBe("objection.brochure");
     const goto = objectionSegs(OBJECTIONS[0].body, researched, wed).map((s) => s.text).join("");
-    expect(goto).toMatch(/^Totally fair\. Real quick though: when I looked at Harvey's Plumbing, I found a few technical things hurting your site and your ranking, like a 34 out of 100 speed score on phones and no meta description/);
-    expect(goto).toContain("compare you against companies like Kraus Plumbing and Peak Plumbing. What's your calendar like Monday or Tuesday?");
+    expect(goto).toMatch(/^Totally fair, and I appreciate you being straight with me\./);
+    expect(goto).toContain("Next to companies like Kraus Plumbing and Peak Plumbing, it's a brochure, and they look like the safer call.");
+    expect(goto).toMatch(/Does Monday at 8 work\?$/);
   });
 
   test("tomorrow wording on a normal weekday, other counties get 'down the road'", () => {
@@ -193,7 +193,7 @@ describe("editable scripts", () => {
     expect(lib.list("facebook").map((x) => x.key)).toEqual(["facebook.first", "facebook.followup"]);
     const custom = makeLibrary([{ key: "custom.objection.x", category: "objection", title: "Bad experience", body: "Hmm", order: 9, custom: true }]);
     expect(custom.list("objection").map((o) => o.title).at(-1)).toBe("Bad experience");
-    expect(custom.list("objection")).toHaveLength(17);
+    expect(custom.list("objection")).toHaveLength(19);
   });
 });
 
@@ -241,7 +241,9 @@ describe("dates and stats", () => {
 describe("objections", () => {
   test("every first answer goes back to the calendar, and none quote a price", () => {
     for (const o of OBJECTIONS.filter((x) => x.key !== "objection.bad-time")) {
-      for (const line of o.body.split("\n")) expect(line.trim(), o.title).toMatch(/What's your calendar like \{day1\} or \{day2\}\?$/);
+      // Acknowledge first, then end on a specific time (parenthesized cue lines aside)
+      const lines = o.body.split("\n").filter((l) => !/^\(.*\)$/.test(l.trim()));
+      for (const line of lines.slice(-1)) expect(line.trim(), o.title).toMatch(/(\{day1\} at 8 work\?|\{day1\} at 8 work, or is \{day2\} better\?|\{day1\} or \{day2\} at 8 work better\?)$/);
       expect(o.body, o.title).not.toMatch(/\$\d/);
     }
   });
