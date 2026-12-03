@@ -69,6 +69,10 @@ export const FLAGS: { name: string; means: string }[] = [
   { name: "union", means: "They're in Union County" },
   { name: "concept", means: "You've built a homepage concept for them" },
   { name: "issues", means: "Research found things hurting their site" },
+  { name: "starsite", means: "Has a website and great reviews (4.3+ stars, 10+ reviews)" },
+  { name: "plainsiteopen", means: "Has a website, reviews aren't strong enough to brag about" },
+  { name: "starnosite", means: "No website, great reviews" },
+  { name: "plainnosite", means: "No website, reviews aren't strong enough to brag about" },
   { name: "plainsite", means: "They have a website but research hasn't found issues yet" },
 ];
 
@@ -90,6 +94,12 @@ export function tradeWords(industry: string): string {
   if (TRADE[k]) return TRADE[k][0];
   if (!k) return "service businesses";
   return `${k} businesses`;
+}
+
+function goodReviews(p: { googleRating: string; reviews: string }): boolean {
+  const r = parseFloat(p.googleRating);
+  const n = parseInt(String(p.reviews).replace(/[^0-9]/g, ""), 10);
+  return r >= 4.3 && n >= 10;
 }
 
 export function tradeOne(industry: string): string {
@@ -270,6 +280,11 @@ export function buildVars(p: P, now = new Date(), extra: Vars = {}): { vars: Var
     noconcept: !p.conceptBuilt,
     issues: !!issueWords(p),
     plainsite: site && !issueWords(p),
+    // "Your reviews are great" only when they are: 4.3+ stars from 10+ reviews
+    starsite: site && goodReviews(p),
+    plainsiteopen: site && !goodReviews(p),
+    starnosite: !site && goodReviews(p),
+    plainnosite: !site && !goodReviews(p),
   };
   return { vars, flags };
 }
