@@ -43,8 +43,9 @@ describe("message text", () => {
     const noSite = p({ business: "Bob's Roofing", industry: "Roofing", website: "", builtWith: "No website" });
 
     const d = emailDraft(withSite, undefined, now);
-    expect(d.subject).toBe("Harvey // Chris | Intro");
-    expect(emailDraft(p({ business: "No Name Co" }), undefined, now).subject).toBe("No Name Co | Standing out online");
+    // All lowercase, like a note typed on a phone
+    expect(d.subject).toBe("harvey's plumbing site");
+    expect(emailDraft(p({ business: "Kraus Roofing, LLC" }), undefined, now).subject).toBe("kraus roofing site");
     expect(d.body).toMatch(/^Good morning Harvey,/);
     expect(d.body).toContain("I'm Chris, a web designer right here in Monroe.");
     expect(d.body).toContain("Quick reason I'm reaching out: when people compare three or four plumbing companies online, they almost always call the one that looks the most trustworthy. That's what I build.");

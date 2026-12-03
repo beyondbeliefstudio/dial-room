@@ -349,7 +349,7 @@ Let's grab 15 minutes so I can show you what that could look like. Does {day1Nam
     category: "email",
     order: 1,
     title: "First email",
-    subject: "{if:name} {name} // Chris | Intro\n{if:!name} {business} | Standing out online",
+    subject: "{businessLower} site",
     note: "Same pitch as the cold call, in writing: who, why, what, then two specific mornings. Always \"I\", never \"we\": they're working with you, not an agency. The research fills in their issues and competitors. Also the next touch for anyone you've only messaged on Facebook. Tomorrow they're on your call list.",
     body: `{if:name} Good morning {name},
 {if:!name} Good morning,
